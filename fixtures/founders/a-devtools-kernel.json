@@ -1,0 +1,91 @@
+{
+  "slug": "a-devtools-kernel",
+  "archetype": "A",
+  "name": "Maya Chen",
+  "bio": "Staff engineer turned founder building Postgres-compatible infrastructure for teams that have outgrown a single database instance. Previously led distributed storage work at Google and founded a real-time analytics devtool that was acquired in 2019.",
+  "location": "San Francisco, CA, US",
+  "background": "BS in Computer Science, UC Berkeley. Spent six years at Google, most recently as a staff engineer on the Spanner/BigQuery storage layer, focusing on distributed consensus and query planning. Co-founded Ondex, a real-time analytics devtool, which was acquired by Elastic in 2019 in a small acquihire (team of 7); stayed on as a tech lead for two years before leaving to start Ravel Data.",
+  "handles": {
+    "github": "mchen-sf",
+    "twitter": "@mayabuilds",
+    "linkedin": "linkedin.com/in/mayachen-sf",
+    "email": "maya@raveldata.io"
+  },
+  "github_profile": {
+    "login": "mchen-sf",
+    "public_repos": 52,
+    "followers": 1340,
+    "bio": "distributed systems / postgres internals. previously @google, @elastic (via acquisition). now building raveldata.io",
+    "top_repo": {
+      "name": "pgshard-proxy",
+      "stars": 3620,
+      "description": "Lightweight, transparent sharding proxy for Postgres speaking the native wire protocol, written in Rust"
+    }
+  },
+  "application_answers": {
+    "problem": "Once an application's Postgres instance outgrows a single node, teams are forced to either rewrite large parts of their data layer against a new database, or bolt together sharding middleware, read replicas, and caching layers that break transactional guarantees. This costs engineering teams months of migration work and introduces subtle correctness bugs. Existing 'distributed Postgres' options either require forking Postgres itself or sacrifice compatibility with common extensions and tooling.",
+    "why_you": "I spent six years building distributed query and storage systems at Google, then lived through the pain of scaling Postgres firsthand at Ondex before our acquisition. I've shipped and open-sourced pgshard-proxy, a wire-protocol-compatible sharding tool with 3,600+ GitHub stars, which is effectively a working prototype of the problem Ravel solves at production scale.",
+    "traction_summary": "Ravel is running in production with 6 paid design partners (devtools and fintech companies), processing a combined 40M queries/day, and has grown to $28K MRR five months after opening the private beta.",
+    "ask": "We're raising a $4.2M seed to grow the core engineering team from 4 to 10, harden multi-region failover, and convert our design partners into GA customers over the next 12 months."
+  },
+  "company": {
+    "name": "Ravel Data",
+    "one_liner": "A Postgres-compatible distributed query engine for teams that have outgrown a single database instance.",
+    "sector": "devtools/infra",
+    "geography": "San Francisco, US",
+    "stage": "seed",
+    "url": "https://raveldata.io"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Postgres is the default database for most modern applications, but it doesn't scale horizontally out of the box. When teams hit the ceiling of a single primary instance, they're stuck choosing between expensive rewrites onto NewSQL databases, or fragile DIY sharding using tools like Citus or application-level partitioning. Both paths take 6-12 engineer-months and often introduce data consistency bugs that surface only in production. We've heard this exact story from over 30 engineering leaders in the last year, several of whom became design partners."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Ravel is a distributed SQL engine that speaks the native Postgres wire protocol, so existing drivers, ORMs, and BI tools connect without code changes. It automatically shards data across nodes, handles distributed transactions with snapshot isolation, and supports the common Postgres extensions teams already rely on (pg_trgm, PostGIS subset, logical replication). Migration is a connection-string change plus a schema import, not a rewrite. Under the hood it builds on ideas from our open-source pgshard-proxy project, now hardened for multi-region deployments and online resharding."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "Postgres is used by an estimated 45%+ of professional developers (Stack Overflow 2023 survey) and is the fastest-growing major database by adoption. We estimate the addressable market as the subset of Postgres deployments that hit scaling walls: mid-to-late stage startups and enterprises with datasets over 500GB or >5K QPS, roughly 60,000 companies globally. Comparable distributed-database vendors (CockroachDB, Yugabyte) have shown willingness to pay $100K-$1M+ ACV once teams are scale-constrained, implying a multi-billion dollar serviceable market."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "Five months post private beta, Ravel has 6 paying design partners across devtools and fintech, generating $28K MRR with two customers already in contract renewal conversations for annual plans. Combined workloads process ~40M queries/day with p99 read latency under 12ms. Our open-source pgshard-proxy project (3,600+ stars) drives inbound interest, generating roughly 15 qualified enterprise leads per month without paid marketing."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Maya Chen (CEO) spent 6 years at Google as a staff engineer on the Spanner/BigQuery storage team, then co-founded Ondex, a real-time analytics devtool acquired by Elastic in 2019. Co-founder and CTO Dev Osei previously led the query planner team at CockroachDB and has 8 years of distributed systems experience. The founding engineering team of 4 has shipped distributed database internals at Google, CockroachDB, and Citus (Microsoft)."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "CockroachDB and YugabyteDB offer distributed SQL but require migrating off Postgres onto a different engine with partial compatibility, which is a hard sell for teams with mature Postgres codebases. Citus (now part of Microsoft/Azure) offers sharding but is tied to Azure's managed offering and has slowed independent development. Amazon Aurora and Google AlloyDB scale reads well but remain single-writer architectures. Ravel differentiates by offering true multi-writer horizontal scaling while remaining fully wire-compatible with vanilla Postgres, deployable on any cloud."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "Ravel is usage-based SaaS, priced per compute-node-hour plus storage, with an enterprise tier adding dedicated VPC deployment, SSO, and SLA-backed support. Current design partners average $4-8K MRR at their current scale, with expected growth to $15-30K MRR as their workloads increase over the next year. We expect a land-and-expand motion similar to Snowflake's early trajectory: land with one team's workload, expand across the org as data volume grows."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: ship online resharding without downtime and multi-region active-active replication, both requested by our two largest design partners. Months 4-8: achieve SOC 2 Type I and launch a managed cloud offering (Ravel Cloud) to reduce onboarding friction. Months 9-12: expand from 6 design partners to 25 paying customers and reach $150K MRR, positioning for a Series A."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising a $4.2M seed round to extend runway 18 months, grow the engineering team from 4 to 10, and invest in DevRel to convert our open-source community into pipeline. This funds us through SOC 2 compliance, managed cloud launch, and the transition of our design partners to GA contracts."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: architecture diagram of the distributed query planner and consensus layer, full design partner list and contract terms (NDA), benchmark comparisons against CockroachDB and Citus on TPC-C-derived workloads, and Maya's prior acquisition documentation from the Ondex/Elastic deal."
+    }
+  ]
+}

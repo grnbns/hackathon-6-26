@@ -1,0 +1,91 @@
+{
+  "slug": "e-unclear-monetization",
+  "archetype": "E",
+  "name": "Priya Anand",
+  "bio": "Priya is a first-time founder building Noshly, a social app for discovering restaurants through friends' activity. She previously worked in marketing at a mid-size hospitality company and has no formal technical background. This profile is entirely synthetic test data generated for a VC evaluation demo.",
+  "location": "Remote, US (based in Austin, TX)",
+  "background": "Priya spent four years in brand marketing roles at a regional restaurant group after graduating with a BA in Communications from the University of Texas. She has no prior startup or engineering experience and is running Noshly full-time with one part-time contract developer. Note: no external verification signals (GitHub activity, press mentions, LinkedIn endorsements) were supplied for this fixture; all details are fabricated for testing purposes and confidence in any 'traction' or 'team' claims should be treated as low/unverified.",
+  "handles": {
+    "github": "priyaanand-noshly",
+    "twitter": "@priyabuildsapps",
+    "linkedin": "linkedin.com/in/priyaanand-noshly",
+    "email": "priya@noshlyapp.com"
+  },
+  "github_profile": {
+    "login": "priyaanand-noshly",
+    "public_repos": 3,
+    "followers": 11,
+    "bio": "Founder @ Noshly. Not a developer, learning to build.",
+    "top_repo": {
+      "name": "noshly-landing-page",
+      "stars": 2,
+      "description": "Marketing landing page for the Noshly app (static HTML/CSS template, no backend)."
+    }
+  },
+  "application_answers": {
+    "problem": "People often don't know where to eat when going out with friends, and existing tools like Yelp or Google Maps show generic star ratings rather than what people they actually trust would recommend. Deciding on a restaurant with a group can involve long group chats and indecision. We believe there's an opportunity to make restaurant discovery more social and personal.",
+    "why_you": "I've always been the person my friend group asks for restaurant recommendations, and I got frustrated with how hard it was to track what everyone liked. I don't have a technical background but I'm passionate about food and social apps and I'm committed to figuring out the right product and business model through iteration.",
+    "traction_summary": "Since launching an MVP five months ago we've had about 3,200 app downloads and roughly 180 weekly active users, with no revenue yet.",
+    "ask": "We're raising $750,000 at pre-seed to extend our runway 18 months, continue building out the product, and figure out the right monetization approach as we grow the user base."
+  },
+  "company": {
+    "name": "Noshly",
+    "one_liner": "Noshly is a social app where you discover restaurants through what your friends actually like.",
+    "sector": "consumer",
+    "geography": "Remote, US",
+    "stage": "pre-seed",
+    "url": "https://noshlyapp.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Choosing a restaurant with friends is surprisingly hard. Group chats spiral into endless back-and-forth, and existing review platforms like Yelp and Google Maps are full of ratings from strangers, not people you know and trust. Users end up defaulting to the same handful of places because discovering something new feels risky. We think there's a gap between generic review sites and genuinely personal recommendations."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Noshly is a mobile app that shows you which restaurants your friends have visited, liked, and want to try next. You build a profile, follow friends, and browse a personalized feed of restaurant recommendations with photos and quick reactions instead of long-form reviews. The goal is to make finding a restaurant feel like scrolling through a friend's recommendations rather than a stranger's star rating."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The US restaurant industry generates roughly $899B in annual revenue, and social/discovery apps broadly are estimated at a multi-billion dollar category. Millions of people eat out with friends every week and use some combination of texting, Yelp, and Instagram to decide where to go. We believe even a small share of this behavior shifting to a dedicated social discovery app represents a large opportunity."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We launched our MVP on iOS five months ago and have reached about 3,200 downloads and roughly 180 weekly active users, mostly from organic sharing and a few local Austin food-influencer posts. Average session length is around 4 minutes. We have not yet introduced any monetization, so there is no revenue to report at this stage."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Priya Anand (Founder/CEO) spent four years in marketing at a regional restaurant group before starting Noshly full-time. She is supported by one part-time contract iOS developer who built the current MVP. There is no in-house engineering, data, or growth team yet."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Yelp and Google Maps dominate restaurant discovery with reviews from the general public, while apps like TikTok and Instagram have become de facto discovery tools through food content. Resy and OpenTable focus on reservations rather than discovery. We see an opening for a more friend-centric discovery layer, though we recognize these incumbents have significant reach, data, and network effects we don't yet have an answer for."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We don't yet have a finalized monetization strategy. We're considering several paths, including restaurant advertising placements, a premium subscription tier for advanced discovery features, and affiliate fees from reservation partners. We plan to test these options with our user base over the next several months and figure out which resonates once we have more scale."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next quarter we plan to grow to 10,000 monthly active users through influencer partnerships and referral incentives. In the following quarter we'll begin experimenting with monetization options and expand marketing spend. By end of year we hope to expand into two additional cities beyond Austin and start exploring a Series A raise."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising $750,000 in pre-seed funding at a $6M valuation cap to extend our runway roughly 18 months. Funds will go toward hiring a second engineer, modest paid marketing tests, and giving us time to identify a working business model."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail: current app store rating is 4.1 stars across 62 reviews; retention data beyond week 4 has not yet been tracked; no formal cohort analysis, LTV, or CAC figures exist at this time. Screenshots and product walkthrough available on request."
+    }
+  ]
+}

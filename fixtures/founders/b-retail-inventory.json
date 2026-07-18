@@ -1,0 +1,81 @@
+{
+  "slug": "b-retail-inventory",
+  "archetype": "B",
+  "name": "Renee Delgado",
+  "bio": "Former store manager at a family-owned hardware and gift chain in Phoenix who spent eight years doing inventory counts by hand and watched too many small shops lose money to stockouts and overordering. Now building ShelfCount, a dead-simple counting tool for independent retailers who can't afford (or don't need) a full POS overhaul.",
+  "location": "Phoenix, AZ, US",
+  "background": "Renee spent 8 years (2016-2024) as a store manager and later regional operations lead for a 6-location hardware and home goods chain in the Phoenix metro area, where she ran weekly manual inventory counts across departments using paper sheets and Excel. She holds an associate degree in business administration from Phoenix College and has no formal technical training. She left retail management in early 2024 to build ShelfCount full-time after prototyping the idea with her former employer's stores and a handful of neighboring independent shops.",
+  "handles": {
+    "github": null,
+    "twitter": null,
+    "linkedin": null,
+    "email": "renee@shelfcount.co"
+  },
+  "github_profile": null,
+  "application_answers": {
+    "problem": "Independent shop owners can't afford enterprise inventory systems and don't have staff to spare for manual counts, so most either overorder to avoid stockouts (tying up cash in dead stock) or underorder and lose sales. Renee lived this firsthand running counts across six stores with clipboards and spreadsheets, often spending 6-8 hours a week reconciling numbers that were already stale by the time she finished. Existing POS-integrated inventory tools assume a level of tech infrastructure and price tolerance ($200-500/month) that small independent retailers simply don't have.",
+    "why_you": "Renee ran physical inventory counts for years and knows exactly where the process breaks down: not in the math, but in the friction of getting accurate counts fast without dedicated staff. She's not a technical founder, but she built and tested the first version of ShelfCount herself using no-code tools and her own network of shop owners, which is the clearest signal of founder-market fit available at this stage. She's spending her own time in the stores every week, which most technical founders building retail tools never do.",
+    "traction_summary": "Five independent Phoenix-area shops have used the manual/no-code version of ShelfCount weekly for the past 3 months, one of which converted to a paid pilot at $49/month, and 20 additional shop owners from a local retailer meetup have joined a waitlist.",
+    "ask": "Raising $250,000 pre-seed to hire a contract developer to rebuild ShelfCount as a native mobile app (replacing the current Glide/Google Sheets prototype) and to fund 12-18 months of runway while Renee expands pilots to 40 shops across Phoenix and Tucson."
+  },
+  "company": {
+    "name": "ShelfCount",
+    "one_liner": "A $19/month inventory-counting app built for independent shop owners who don't have time for spreadsheets or budget for enterprise POS systems.",
+    "sector": "retail tech",
+    "geography": "Phoenix, US",
+    "stage": "pre-seed",
+    "url": "https://shelfcount.co"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Independent retailers (hardware stores, gift shops, boutiques) run inventory counts by hand because they can't justify $200-500/month POS-integrated systems built for chains. A typical owner spends 4-8 hours a week counting and reconciling stock, often on paper or in spreadsheets that are outdated within days. The result is a constant guessing game: overordering to be safe (cash tied up in dead stock) or underordering and losing sales to stockouts. In our own pilot stores, two owners estimated they were carrying 15-20% excess inventory in slow-moving categories simply because they didn't trust their counts enough to order tighter."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "ShelfCount is a simple phone-based counting workflow: a shop employee walks the aisles with their phone, scans or photographs shelf tags, and speaks or types quantities, which are logged instantly to a shared count sheet. No barcode scanner hardware, no POS integration required, and no training beyond five minutes. Today this runs on a Glide app connected to Google Sheets as a working prototype; the roadmap is a native app with offline mode and simple reorder alerts. The core insight from our pilots is that owners don't need forecasting AI yet, they need counts they can trust in under an hour."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "There are roughly 1.1 million independent retail establishments in the US (US Census County Business Patterns, non-chain retail locations under 20 employees), the vast majority of which use no dedicated inventory software today. Even capturing 1% of these at $19-49/month implies an addressable market of $2.5M-$6.5M in annual recurring revenue at steady state, before considering adjacent markets like independent restaurants and salons with retail add-on products. Our initial focus is the roughly 3,000 independent hardware, gift, and specialty retail shops in the greater Phoenix metro area, a market Renee knows personally through 8 years of local retail management."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "Five independent Phoenix-area shops (a hardware store, two gift shops, a pet supply store, and a plant nursery) have used the ShelfCount prototype weekly for the past 3 months. One shop, a gift store in Arcadia, converted to a paid pilot at $49/month after the free trial period. We have a waitlist of 20 additional shop owners who signed up after Renee presented at a local Independent Retailers of Arizona meetup in March. This is early and manual traction, not yet revenue at scale, and we are being upfront that the current product is a semi-manual prototype, not a finished app."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Renee Delgado (Founder & CEO) spent 8 years as a store manager and regional operations lead for a 6-location hardware and home goods chain in Phoenix, running weekly manual inventory counts across departments. She is a first-time founder with no formal technical background; the current prototype was built by Renee herself using Glide and Google Sheets. She is actively recruiting a technical co-founder or first contract engineer and has begun informal conversations with two local developers through the Phoenix Startup Week community."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Lightspeed, Square, and Shopify POS all offer inventory modules, but they require adopting their full POS system and charging $60-300/month, which is a nonstarter for shops that already have a checkout system they like or can't afford the switch. Standalone inventory apps like Sortly and inFlow are closer competitors but are built around warehouse/asset tracking rather than daily retail shelf counts, and their pricing ($40-100/month for multi-user) and setup complexity are still barriers for a two-person shop. ShelfCount's differentiation is being purpose-built for the 20-minute weekly count workflow of a small storefront, at a price point closer to a phone bill than a software subscription."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "ShelfCount plans a simple flat monthly subscription: $19/month for single-location shops with up to 3 users, and $49/month for the current early-adopter tier that includes weekly onboarding support and priority feature requests. No setup fees, no long-term contracts, cancel anytime, which matters to owners who are wary of being locked into retail software after bad past experiences. At steady state we expect gross margins typical of hosted SaaS (75-85%) once we move off manual onboarding support."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: convert the Glide/Sheets prototype into a native mobile app (iOS first) with offline count storage, using the raised funds to bring on a contract developer. Months 4-9: expand pilot from 5 to roughly 40 shops across Phoenix and Tucson, converting the waitlist and refining pricing based on willingness-to-pay data from paid pilots. Months 10-18: add basic low-stock alerts and simple reorder suggestions based on historical counts, still deliberately avoiding complex forecasting features until the core counting workflow is proven at scale."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising $250,000 in pre-seed funding to hire a contract developer to build the native app, fund 12-18 months of runway for Renee to work on ShelfCount full-time, and cover basic operating costs (hosting, local marketing at retailer meetups, part-time customer support). This gets us from 5 manual pilots to a validated paid product with 40+ shops and a clear signal on retention before raising a larger seed round."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: pilot shop count logs and usage frequency (average 1.4 counts per week per shop), the current Glide/Google Sheets prototype walkthrough, informal owner interview notes from 15 non-pilot shops conducted during a February discovery sprint, and a one-page summary of Renee's prior retail management experience including reference contact for her former employer."
+    }
+  ]
+}

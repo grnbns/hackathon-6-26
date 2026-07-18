@@ -1,0 +1,81 @@
+{
+  "slug": "b-logistics-immigrant",
+  "archetype": "B",
+  "name": "Marisol Pineda",
+  "bio": "Warehouse logistics associate turned first-time founder, building a no-app, SMS-only tool that lets last-mile delivery drivers report exceptions from any phone. Immigrated to Houston from Honduras four years ago and spent two years on the floor of a regional fulfillment center before starting this company.",
+  "location": "Houston, TX, USA",
+  "background": "Worked as an inbound/outbound logistics associate and later a dispatch-support clerk at a third-party fulfillment warehouse in Houston (2021-2023), where she regularly fielded driver phone calls about failed deliveries that never made it into the official tracking system. No formal CS or business education; learned to build the current MVP using Twilio, Google Sheets, and Zapier through YouTube tutorials and a local library coding meetup. This is her first company and she has no prior startup, funding, or professional tech network.",
+  "handles": {
+    "github": null,
+    "twitter": null,
+    "linkedin": null,
+    "email": "marisol.pineda@reportasms.com"
+  },
+  "github_profile": null,
+  "application_answers": {
+    "problem": "Last-mile drivers working for small and mid-size courier fleets often use older prepaid phones with limited data plans, and the official delivery apps assume constant connectivity, multi-step forms, and app updates. When something goes wrong -- a locked gate, wrong address, refused package, unsafe area -- drivers either can't log it in the app or skip it entirely and just call dispatch, so the exception never reaches the system of record. This causes duplicate delivery attempts, wrong information reaching customers, and dispatchers making routing decisions on stale or missing data.",
+    "why_you": "I spent two years inside a Houston fulfillment warehouse taking these calls myself and watching drivers get written up for 'failing to report' issues the app made impossible to log. I built the first version of this by hand -- a Twilio number feeding a shared Google Sheet -- because I couldn't afford a developer, and I already have the trust of the driver community that most tech founders would have to spend a year building.",
+    "traction_summary": "Running a 3-week manual pilot with one 20-driver regional courier contractor in Houston, using SMS keywords logged into a shared dispatch sheet, with a second 15-driver company verbally committed to start next month; no revenue yet.",
+    "ask": "Raising $150,000 pre-seed to fund 12-18 months of runway, replace the Google Sheet backend with a real database and dispatcher dashboard, and hire a part-time contract engineer, so we can take the pilot from 20 drivers to 150+ drivers across three Houston-area fleets."
+  },
+  "company": {
+    "name": "Reporta",
+    "one_liner": "SMS-only exception reporting for last-mile delivery drivers who don't have a smartphone data plan to spare.",
+    "sector": "logistics",
+    "geography": "Houston, US",
+    "stage": "pre-seed",
+    "url": "https://reportasms.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Small and mid-size delivery fleets rely on drivers with prepaid phones and limited data to report delivery exceptions -- locked gates, wrong addresses, refused packages, unsafe stops. Official delivery apps require logins, data connectivity, and multiple taps, so drivers often skip logging the issue and just call dispatch instead. Calls get missed, details get lost, and dispatchers re-route trucks based on incomplete information. At the warehouse I worked in, we estimated roughly 1 in 6 driver calls about a delivery problem never made it into the tracking system at all."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Reporta lets a driver report an exception by texting a short keyword (e.g. 'GATE', 'REFUSE', 'WRONG') to a dedicated number, no app, login, or data plan required. The message is instantly logged with timestamp and stop ID into a dispatcher-facing dashboard, and dispatch can text back a simple instruction. Today the pilot version routes through Twilio into a shared Google Sheet that dispatchers watch live; we are replacing that with a proper backend and dashboard next."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "There are roughly 30,000 small and mid-size courier and last-mile contractor fleets in the US (under 200 drivers each) that serve as subcontractors to larger carriers, e-commerce companies, and regional distributors. These fleets are underserved by enterprise logistics software built for large carriers with company-issued smartphones. If Reporta reaches even 5% of these fleets at an average of 40 drivers each and $5/driver/month, that's a roughly $36M annual market in the US alone, before considering similar fleets in Latin America facing the same connectivity constraints."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We are three weeks into a manual pilot with a 20-driver Houston courier contractor that delivers for a regional grocery chain. In that window, drivers have sent 210 exception texts, and dispatchers report that resolution time on flagged stops dropped because they see the issue in real time instead of after a callback. A second, 15-driver courier company has verbally agreed to start a pilot next month after hearing about it from the first company's dispatcher. No revenue yet -- we've kept the pilot free while validating the workflow."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Marisol Pineda (founder) spent two years as a logistics/dispatch-support associate at a Houston fulfillment warehouse, handling driver exception calls directly and building the current MVP herself using Twilio and Google Sheets. She has no cofounder and no engineering background yet -- the immediate priority with this raise is hiring a part-time contract engineer to rebuild the backend properly. An informal advisor, a former dispatch manager from her old warehouse, reviews product decisions but is not a formal team member."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Enterprise platforms like Onfleet, Bringg, and Routific offer rich delivery-management apps but assume drivers have modern smartphones, data plans, and time to navigate a full app -- a poor fit for many small fleets running on tight margins and older devices. Some fleets use WhatsApp groups or plain phone calls as a workaround, which is unstructured and gets lost. Reporta's differentiation is deliberately narrow: SMS-only, keyword-based, works on any phone with any signal, and integrates into a dispatcher's existing workflow rather than replacing it."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "Simple per-driver monthly SaaS pricing, targeted at $5/driver/month billed to the fleet operator or contracted courier company, not the individual driver. At 40 drivers per fleet, that's $200/month per customer; our goal is 25 paying fleet customers within 18 months, roughly $5,000 MRR, growing as we add dispatcher-side reporting and analytics as an upsell tier."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: replace the Google Sheet backend with a proper database and a simple dispatcher web dashboard, and formalize the pilot with the first two Houston fleets. Months 4-9: hire a part-time contract engineer, add basic analytics on exception types and resolution time, and expand to 5 total Houston-area fleets. Months 10-18: begin outreach to courier fleets in Dallas and San Antonio, and explore a lightweight integration with common dispatch software used by these smaller fleets."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "Raising $150,000 in pre-seed funding to cover 12-18 months of runway: primarily a part-time contract engineer, basic cloud infrastructure, and modest founder living expenses so I can work on this full time instead of part time. This funds us through rebuilding the backend, formalizing the two current pilots, and reaching roughly 5-8 paying Houston-area fleet customers."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Pilot detail: Fleet A (20 drivers, grocery last-mile subcontractor) has been live 3 weeks with 210 exception texts logged and zero missed-report incidents since switching from phone calls. Current cost structure: Twilio SMS fees run about $0.03/message, meaning the pilot is costing under $15/month to operate. Reference available on request from the Fleet A dispatch manager (contact withheld pending pilot company's approval to share)."
+    }
+  ]
+}

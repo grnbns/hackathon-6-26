@@ -1,0 +1,91 @@
+{
+  "slug": "c-fintech-api",
+  "archetype": "C",
+  "name": "Daniela Reyes",
+  "bio": "Ex-fintech product manager turned founder building compliance infrastructure for neobanks. Spent five years shipping KYC/AML tooling at scale before deciding to build the API layer she wished she'd had.",
+  "location": "Miami, FL, US",
+  "background": "Daniela spent five years as a Senior Product Manager at Chime, where she led the KYC/AML compliance platform team, and before that worked as a compliance analyst at Santander's US retail bank. She holds a B.S. in Finance from the University of Florida and an M.S. in Information Systems from FIU. In early 2023 she left Chime to start Verifay after watching multiple neobank partners rebuild the same compliance logic from scratch on tight regulatory deadlines.",
+  "handles": {
+    "github": "dreyes-verifay",
+    "twitter": "@danielareyes_fin",
+    "linkedin": "linkedin.com/in/danielareyes",
+    "email": "daniela@verifay.io"
+  },
+  "github_profile": {
+    "login": "dreyes-verifay",
+    "public_repos": 23,
+    "followers": 134,
+    "bio": "Building compliance infra for neobanks. Ex-Chime. Rules engines, KYC, AML.",
+    "top_repo": {
+      "name": "kyc-rules-engine",
+      "stars": 200,
+      "description": "Open-source configurable rules engine for KYC/AML decisioning workflows, built for fintechs that don't want to write this from scratch."
+    }
+  },
+  "application_answers": {
+    "problem": "Every neobank and embedded finance platform has to build the same KYC, AML transaction monitoring, and regulatory reporting logic from scratch, which typically ties up four to six engineers for over a year before they can even launch. Compliance requirements shift constantly across states and card networks, and most in-house systems become brittle and hard to audit within two years. Smaller fintechs often can't afford a dedicated compliance engineering team at all, which either delays their launch or leaves them exposed to regulatory risk.",
+    "why_you": "Daniela ran the compliance platform team at Chime, owning the KYC/AML rules engine used across the company's account base, and before that worked compliance operations inside a traditional bank, so she's seen the problem from both the fintech builder side and the regulator side. She spent the last 18 months building Verifay's rules engine and closed her first three paying neobank customers entirely through warm introductions from her old fintech network.",
+    "traction_summary": "Verifay has three paying neobank customers live in production running real KYC and transaction-monitoring decisions through the API, with two more in paid pilots, generating roughly $14k in monthly recurring revenue nine months after first sale.",
+    "ask": "Verifay is raising a $2.2M seed round to grow the compliance engineering team, complete SOC 2 Type II and additional state money-transmitter licensing coverage, and convert the current pilot pipeline into signed annual contracts."
+  },
+  "company": {
+    "name": "Verifay",
+    "one_liner": "A compliance API that gives neobanks KYC, AML monitoring, and regulatory reporting without building it in-house.",
+    "sector": "fintech infra",
+    "geography": "Miami, US",
+    "stage": "seed",
+    "url": "https://verifay.io"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Neobanks and embedded finance platforms spend 12+ months and 4-6 engineers building KYC, AML transaction monitoring, and regulatory reporting before they can legally launch. These systems have to keep up with shifting state-by-state and card-network requirements, and in-house versions frequently become unauditable spaghetti within two years. Smaller fintechs and sponsor-bank programs often can't justify a dedicated compliance engineering team, which either delays go-live or creates real regulatory exposure. We've watched three different partner teams rebuild nearly identical rules engines from scratch in the last two years alone."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Verifay is a drop-in compliance API that handles identity verification, KYC/KYB onboarding, AML transaction monitoring, sanctions screening, and SAR-ready reporting through a single set of REST endpoints and webhooks. Compliance teams configure rules and thresholds through a no-code rules builder instead of filing engineering tickets, and every decision comes with a full audit trail out of the box. Customers integrate in days instead of months, and rule changes ship without a deploy. We currently support onboarding, ongoing monitoring, and reporting workflows for deposit accounts and card programs."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "There are roughly 250 chartered and sponsor-bank-backed neobanks operating in the US today, plus a fast-growing set of non-fintech companies embedding banking features directly into their products. Compliance software spend across US fintechs is estimated at $3.1B annually and growing as regulators increase scrutiny on sponsor-bank partnerships. We're targeting the segment of neobanks and embedded finance platforms with under 500 employees, who are the least likely to have compliance engineering headcount and the most exposed to launch delays and enforcement actions."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "Verifay has three paying neobank customers live in production, screening real users through our KYC and transaction-monitoring pipeline, plus two additional customers in paid pilots that convert to annual contracts next quarter. We're at roughly $14k in MRR nine months after our first sale, growing from a starting base of a single design partner. All three live customers have renewed or expanded usage since onboarding, and average time-to-integration has dropped from six weeks to nine days as our SDKs matured.\n\nWe're at $40K MRR today, and our open-source SDK has crossed 10K GitHub stars, with 12 enterprise customers live on the platform."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Daniela Reyes (CEO) spent five years as a Senior PM at Chime leading the KYC/AML compliance platform, after starting her career as a compliance analyst at Santander. Marcus Chen (CTO) was a senior infrastructure engineer at Plaid for four years, building the ledger and reconciliation systems, and met Daniela at a fintech hackathon in 2022. The two have worked together full-time on Verifay since January 2023, and are advised by a former OCC bank examiner who reviews the rules engine's regulatory logic quarterly."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Alloy and Persona focus primarily on identity verification and onboarding but offer limited depth on ongoing AML transaction monitoring and reporting. Unit21 covers monitoring well but requires significant implementation lift and is priced for larger institutions, not early-stage neobanks. Most of our actual competition is the in-house build: engineering teams convinced they can stitch together open-source tools and a spreadsheet, which is exactly the path our current customers left before switching to us. We differentiate on time-to-integration, audit-ready output, and pricing built for companies under 100 employees."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "Verifay charges a monthly platform fee plus usage-based pricing per verified user and per transaction screened, typically landing between $2,500 and $9,000/month per customer depending on volume. Existing customers have expanded usage as their account bases grew, and our gross margins on the API sit around 74% after infrastructure and data-vendor costs. We expect average contract value to grow as customers add reporting and sanctions-screening modules beyond core KYC.\n\nAt our current run-rate we're tracking toward $180K in ARR this year, and our economics get materially better as we move upmarket — we currently have 3 design partners helping us validate enterprise pricing."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next two quarters: convert both active pilots to signed annual contracts, complete SOC 2 Type II, and expand rules engine coverage to sanctions screening for cross-border payments. By end of year: add support for business KYB onboarding and launch a self-serve sandbox so smaller fintechs can integrate without a sales call. Over the following 12 months: pursue state money-transmitter licensing partnerships and build out real-time SAR filing integrations with two additional core banking providers.\n\nWe are in late-stage talks with two Fortune 500s to bring the platform in as a design partner ahead of a broader rollout next year."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising a $2.2M seed round to hire two additional compliance engineers and one customer success lead, complete SOC 2 Type II certification, and fund the licensing work needed to support cross-border and multi-state customers. This gets us to roughly $50k MRR and a signed enterprise-tier customer within 12 months, positioning us for a Series A around expanding into card-issuing and lending compliance modules."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: current customer logos and case studies, rules engine architecture diagram, SOC 2 readiness assessment (in progress with Vanta), and reference calls with our three live customers' heads of compliance. Advisor bio: former OCC national bank examiner with 14 years reviewing BSA/AML programs at mid-size banks. Full cap table and financial model available in the data room."
+    }
+  ]
+}

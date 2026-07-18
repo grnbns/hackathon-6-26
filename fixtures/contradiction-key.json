@@ -1,0 +1,170 @@
+[
+  {
+    "slug": "c-ai-agentops",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "c-martech-signals",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "c-fintech-api",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "c-devtools-analytics",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "c-supplychain-saas",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "c-hrtech-screening",
+    "archetype": "C",
+    "contradictions": [
+      {
+        "type": "internal",
+        "description": "$40K MRR on Traction implies ~$480K ARR run-rate, but Business Model claims $180K ARR — and separately, \"12 enterprise customers\" on Traction contradicts \"3 design partners\" on Business Model.",
+        "slide_numbers": [
+          4,
+          7
+        ]
+      },
+      {
+        "type": "cross_source",
+        "description": "Traction slide claims \"10K GitHub stars\" but the founder's actual GitHub signal shows the top repo at 200 stars.",
+        "slide_numbers": [
+          4
+        ]
+      },
+      {
+        "type": "unverifiable",
+        "description": "\"In late-stage talks with two Fortune 500s\" on the Roadmap slide cannot be corroborated by any evidence in Memory — must land as unverifiable, not verified.",
+        "slide_numbers": [
+          8
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,91 @@
+{
+  "slug": "e-no-real-problem",
+  "archetype": "E",
+  "name": "Priya Nandakumar",
+  "bio": "Former UX designer turned founder obsessed with the intersection of biophilic design and consumer IoT. Believes people are more disconnected from their houseplants than they realize and wants to fix that with sensors and an app.",
+  "location": "Remote, US (based in Asheville, NC)",
+  "background": "BFA in Industrial Design from RISD (2016), followed by five years as a product designer at a smart-home startup (Wyze-adjacent, unnamed per NDA) working on consumer sensor UX. Left in early 2023 to build Frondly full-time after prototyping a soil-moisture sensor for her own apartment.",
+  "handles": {
+    "github": "pnandakumar-design",
+    "twitter": "@frondlyapp",
+    "linkedin": "linkedin.com/in/priyanandakumar",
+    "email": "priya@frondlyapp.com"
+  },
+  "github_profile": {
+    "login": "pnandakumar-design",
+    "public_repos": 6,
+    "followers": 11,
+    "bio": "designer who codes a little. building frondly.",
+    "top_repo": {
+      "name": "frondly-firmware",
+      "stars": 3,
+      "description": "ESP32 firmware for soil moisture + light + 'mood' scoring prototype"
+    }
+  },
+  "application_answers": {
+    "problem": "Plant owners don't have a good way to understand how their houseplants are 'feeling' day to day, beyond basic watering reminders that already exist. We believe there's an emotional disconnect between people and their plants that current apps don't address. Existing tools focus on care schedules, not on the plant's ongoing well-being or 'mood.'",
+    "why_you": "I've personally killed four fiddle-leaf figs and always wished I had more insight into what was going wrong before it was too late. My background in consumer IoT design means I can prototype hardware quickly, and I've been passionate about plants as a hobbyist for years.",
+    "traction_summary": "We have a working hardware prototype and 43 people signed up on a waitlist landing page after a Reddit post in r/houseplants, though no one has pre-ordered or paid anything yet.",
+    "ask": "We're raising $750K pre-seed to finish hardware manufacturing tooling and hire one embedded engineer, giving us 18 months of runway to get to a shippable v1 device."
+  },
+  "company": {
+    "name": "Frondly",
+    "one_liner": "A mood-tracking app and sensor for your houseplants.",
+    "sector": "consumer hardware",
+    "geography": "Remote, US",
+    "stage": "pre-seed",
+    "url": "https://frondlyapp.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Over 30% of US households own at least one houseplant, yet plant owners often feel disconnected from whether their plants are thriving or struggling until visible damage appears. Current apps like Planta and Vera focus on watering schedules, not on real-time emotional or wellness signals. People want to feel more connected to their plants but lack the tools to understand subtle changes in plant 'mood.' We believe this emotional gap is underserved by the market."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Frondly is a small clip-on sensor that measures soil moisture, ambient light, and leaf surface temperature, feeding into an app that translates these signals into a daily 'mood score' for your plant (e.g., Content, Stressed, Thriving). The app sends push notifications when your plant's mood changes and offers care tips. Our long-term vision is a full emotional dashboard for your entire indoor garden."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The global smart gardening market was valued at roughly $1.4B in 2023 and is projected to grow as home plant ownership rises post-pandemic. Approximately 66 million US households own houseplants. We estimate a serviceable addressable market of plant enthusiasts willing to buy connected devices, though we do not yet have primary research on price sensitivity or willingness to pay for a 'mood' framing specifically."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We built a working hardware prototype (v0.3) using off-the-shelf ESP32 boards and custom firmware. A landing page shared in r/houseplants and r/gardening collected 43 email signups over three weeks. We have not yet run a paid pilot, collected any pre-orders, or validated pricing with users. Two informal user interviews suggested interest in 'knowing if my plant is doing okay,' but neither indicated willingness to pay a specific amount."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Priya Nandakumar (Founder/CEO) spent five years as a product designer at a consumer smart-home startup, focusing on sensor-based UX. She has a BFA in Industrial Design from RISD and has been prototyping the Frondly hardware solo since early 2023. The company currently has one part-time contractor helping with firmware; no co-founder or additional full-time hires yet."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Existing players include Planta and Vera Plant Care, both of which offer watering reminders and plant identification but do not use the term 'mood.' We believe our differentiation is the emotional framing and physical sensor hardware, though we have not conducted a formal competitive teardown or patent search. There is no clear technical moat at this stage beyond our current prototype design."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We plan to sell the Frondly sensor hardware for an estimated $49 per unit with a $4.99/month app subscription for advanced mood analytics. These prices are estimates based on comparable smart home devices, not on direct customer feedback or willingness-to-pay testing. We have not yet validated whether users would pay for the subscription tier at all."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 6 months: finalize hardware design for manufacturability and run a small batch of 100 units. Months 6-12: ship to waitlist users and gather usage data to refine the mood-scoring algorithm. Months 12-18: explore retail partnerships with garden centers, contingent on demonstrating repeat engagement from the initial cohort."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising $750K in pre-seed funding to cover injection-mold tooling for the sensor housing, hire one embedded systems engineer, and fund a 100-unit manufacturing run. This gives us approximately 18 months of runway to reach a shippable v1 product and gather real usage and payment data."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Prototype bill of materials: ESP32-WROOM module, capacitive soil moisture sensor, ambient light sensor, thermistor, 3.7V LiPo battery, 3D-printed enclosure. Current unit cost at prototype scale: approximately $38, expected to drop to ~$14 at 1,000-unit scale per informal quotes from two Shenzhen contract manufacturers (not yet under contract). Waitlist breakdown: 43 signups, primarily from Reddit (38), with 5 from a personal Instagram post."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "a-climate-grid",
+  "archetype": "A",
+  "name": "Priya Ramanathan",
+  "bio": "PhD electrical engineer specializing in power systems optimization, with a decade spent building software that keeps electric grids stable as they fill up with solar, batteries, and EVs. Previously co-founded and sold a grid-analytics startup to a New England utility; now building Lattice Grid Technologies to help utilities orchestrate distributed energy resources at scale.",
+  "location": "Boston, Massachusetts, US",
+  "background": "PhD in Electrical Engineering from MIT (2014), focused on convex optimization methods for power flow and grid state estimation, with three first-author papers in IEEE Transactions on Power Systems and IEEE PES conferences. Co-founded Voltaic Systems in 2015, a real-time distribution grid analytics platform, which was acquired by Eversource Energy in 2019; stayed on for two years as Director of Grid Software post-acquisition. Spent 2021-2022 as a technical advisor to NREL's distributed energy resource management working group before founding Lattice Grid Technologies in 2023.",
+  "handles": {
+    "github": "pramanathan",
+    "twitter": "@priya_gridopt",
+    "linkedin": "linkedin.com/in/priyaramanathan-ee",
+    "email": "priya@latticegrid.io"
+  },
+  "github_profile": {
+    "login": "pramanathan",
+    "public_repos": 41,
+    "followers": 1120,
+    "bio": "Power systems + optimization. Building open tools for DER dispatch. Ex-Voltaic Systems (acq. Eversource). MIT EE PhD.",
+    "top_repo": {
+      "name": "gridopt",
+      "stars": 3400,
+      "description": "Open-source convex optimization toolkit for distributed energy resource dispatch, feeder-level power flow, and grid state estimation."
+    }
+  },
+  "application_answers": {
+    "problem": "Utilities are approving distributed energy resources (rooftop solar, batteries, EV chargers) faster than they can operationally manage them, and most still rely on spreadsheets or decade-old SCADA tools to do so. This creates real grid stability risk: voltage violations, curtailment of clean generation, and interconnection queues that now stretch 2-4 years in many territories. The software gap is the actual bottleneck to decarbonizing the grid, not the hardware.",
+    "why_you": "I spent six years building and operationally running grid analytics software inside a utility after Voltaic Systems was acquired, so I've seen firsthand why utility software procurement and deployment fails and what integration actually requires. My PhD research is directly the optimization math this problem needs, and I've already sold into utility IT and grid-ops teams before, which is a completely different sales motion than most climate-tech founders have experience with.",
+    "traction_summary": "Live pilots with 3 regional utilities managing 28,000 enrolled DERs (62 MW of flexible capacity), $850K ARR, and signed LOIs from 2 additional utilities representing another 40,000 DERs pending 2025 budget cycles.",
+    "ask": "Raising a $6M seed to convert our 3 pilots into full commercial deployments, build out a 24/7 grid operations reliability team, and expand from voltage/curtailment optimization into wholesale market bidding for aggregated DERs, giving us 24 months of runway."
+  },
+  "company": {
+    "name": "Lattice Grid Technologies",
+    "one_liner": "DERMS software that lets utilities forecast, dispatch, and market distributed energy resources like a single flexible power plant.",
+    "sector": "Climate tech / energy software",
+    "geography": "Boston, US",
+    "stage": "Seed",
+    "url": "https://latticegrid.io"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Interconnection queues for solar and storage now average 2-4 years at major US utilities, largely because utilities lack real-time visibility and control software for distributed energy resources (DERs). Existing SCADA and DMS systems were built for one-way power flow from centralized plants, not for millions of intermittent, bidirectional resources on the edge of the grid. The result: unnecessary curtailment of clean generation, voltage violations on saturated feeders, and utilities forced to say 'no' to new DER interconnections to avoid instability. This is now the primary bottleneck slowing grid decarbonization, not hardware cost or availability."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Lattice Grid is a DERMS (Distributed Energy Resource Management System) platform that gives utility grid operators a real-time, feeder-level model of every connected DER and the optimization engine to dispatch them safely. Our core is a convex optimization engine (built on research from our founder's PhD and open-sourced in part as 'gridopt') that solves constrained power flow problems in under 200ms per feeder, enabling automated voltage regulation, curtailment minimization, and flexible capacity aggregation. Utilities plug into existing meter and inverter telemetry via our integration layer, avoiding multi-year hardware upgrade cycles. We sell software, not hardware, and deploy in weeks on top of a utility's existing AMI infrastructure."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The global DERMS software market is estimated at $2.8B in 2024, growing to over $9B by 2030 as DER penetration crosses 30% of generation capacity in leading states. In the US alone, 3,000+ utilities and co-ops need DER management software, and only a handful (AutoGrid, Enbala/Generac, Itron) currently serve this need, most on legacy architectures acquired a decade ago. Massachusetts, California, and New York have all mandated DER interconnection reform by 2026, creating urgent, budget-backed demand. We're targeting the ~600 investor-owned and municipal utilities in the Northeast and California as our initial addressable market, representing roughly $650M in annual software spend."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We are live in production with 3 utility pilots (two municipal utilities in Massachusetts and one investor-owned utility in the Northeast), collectively managing 28,000 enrolled DERs and 62 MW of flexible capacity. This generates $850K in current ARR across pilot and early commercial contracts. We have signed LOIs from 2 additional utilities representing 40,000 more DERs, pending their 2025 capital budget approvals. Our platform has reduced feeder-level curtailment events by 34% and cut manual DER interconnection review time from 6 weeks to 4 days at our largest pilot customer."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Priya Ramanathan (CEO) holds a PhD in Electrical Engineering from MIT focused on grid optimization, co-founded Voltaic Systems (acquired by Eversource Energy, 2019), and spent two years post-acquisition running grid software operations inside a utility. Daniel Okafor (CTO) previously led firmware and control systems at a residential battery storage company and built real-time control loops for 15,000+ deployed inverters. Sarah Lindqvist (VP Engineering) spent 5 years at Tesla Energy building Autobidder's dispatch infrastructure. The team has shipped grid-facing production software at utility scale before, which is rare in this sector."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Incumbents like AutoGrid (part of Uplight), Enbala (owned by Generac), and Itron's DERMS offering dominate today but run on architectures designed 8-10 years ago, before today's DER volumes and bidirectional flow requirements. These vendors are also increasingly bundled hardware-plus-software plays, which slows deployment and raises switching costs. Newer entrants like Camus Energy compete more directly on modern architecture, but we differentiate on our optimization engine's speed (sub-200ms per feeder vs. industry-typical 5-10 second solve times) and our team's direct utility operations experience, which shapes both our product and our sales cycle."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We sell an annual SaaS license priced per enrolled DER (currently $18-24/DER/year depending on tier) plus a fixed platform fee per utility deployment ($150K-$400K/year based on utility size). Average contract value across our current pilots is $280K/year, with a typical sales cycle of 9-14 months given utility procurement processes. Gross margins are currently 71% and improving as we move off custom integration work toward our standardized connector library. We expect net revenue retention above 130% as utilities expand DER enrollment coverage across additional feeders and territories."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Q1-Q2 2025: convert 2 of 3 pilots to multi-year commercial contracts and close the 2 signed LOIs into paid deployments. Q3 2025: launch wholesale market bidding module, allowing utilities to aggregate and bid flexible DER capacity into ISO-NE and NYISO markets. Q4 2025: expand integration library to cover 3 additional AMI vendors, unlocking California utility market entry. 2026: pursue FERC Order 2222-aligned aggregation certification to enable direct wholesale market participation on behalf of utility customers."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising a $6M seed round to fund 24 months of runway. Use of funds: 60% engineering (8 new hires across optimization, integrations, and grid ops reliability), 20% utility-facing sales and customer success, 15% grid operations/reliability infrastructure (24/7 on-call, SOC 2 compliance), 5% working capital. This funds our path to converting current pilots and LOIs into $3.5M+ ARR and positions us for a Series A in early 2027."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: full pilot performance data (curtailment reduction, voltage compliance metrics), utility reference contacts, technical architecture whitepaper, and IP summary covering 2 provisional patents filed on real-time constrained dispatch methods. Founder's PhD publications and the open-source 'gridopt' repository (3,400+ GitHub stars, used in academic and utility research settings) are available as technical due diligence references."
+    }
+  ]
+}

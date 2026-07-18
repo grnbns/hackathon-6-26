@@ -1,0 +1,91 @@
+{
+  "slug": "d-social-consumer",
+  "archetype": "D",
+  "name": "Maya Reyes",
+  "bio": "Founder & CEO of Contactsheet, a photo-first social app built for small, real friend groups rather than public feeds. Previously spent six years building camera and photo-editing products at VSCO and Snap Inc.",
+  "location": "Los Angeles, CA, US",
+  "background": "B.S. in Communication from USC (2012–2016). Product designer at VSCO on the camera and editing team (2016–2019), then Senior Product Manager on Snap Inc's Camera team (2019–2022), where she shipped features used by tens of millions of monthly actives. Left Snap in 2022 to found Contactsheet.",
+  "handles": {
+    "github": "mayareyes-dev",
+    "twitter": "@mayareyesla",
+    "linkedin": "linkedin.com/in/mayareyes",
+    "email": "maya@contactsheet.app"
+  },
+  "github_profile": {
+    "login": "mayareyes-dev",
+    "public_repos": 14,
+    "followers": 62,
+    "bio": "Product @ Contactsheet. Previously Snap, VSCO. Photos > everything.",
+    "top_repo": {
+      "name": "contactsheet-design-kit",
+      "stars": 38,
+      "description": "Open-source Figma-to-React component kit used for Contactsheet's internal design system."
+    }
+  },
+  "application_answers": {
+    "problem": "Consumer photo sharing today is dominated by algorithmic feeds optimized for creators and influencers, not for small groups of real friends who just want to share everyday moments privately. Instagram and BeReal have both drifted toward entertainment and virality, leaving a gap for people who want a simple, chronological, closed-network photo app. Users increasingly route casual photo sharing into fragmented group chats and shared albums that lack good discovery, backup, or lightweight social features.",
+    "why_you": "Maya spent six years building camera and photo-sharing products at VSCO and Snap, giving her direct experience with the retention, moderation, and growth mechanics of consumer photo apps at scale. She's recruited several former Snap and VSCO colleagues onto the founding team and has an existing network of campus ambassadors from prior growth work at Snap.",
+    "traction_summary": "Contactsheet has grown to 140,000 monthly active users across LA, NYC, and Austin college campuses since launching nine months ago, with 38% week-4 retention and a 22,000-person waitlist for new cities.",
+    "ask": "Raising a $3.5M seed to expand the engineering and community/growth teams and fund a national campus launch over the next 18 months."
+  },
+  "company": {
+    "name": "Contactsheet, Inc.",
+    "one_liner": "A photo-first social app for small, real friend groups that brings back chronological, algorithm-free sharing.",
+    "sector": "consumer social",
+    "geography": "Los Angeles, US",
+    "stage": "seed",
+    "url": "https://contactsheet.app"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Photo sharing has become public performance rather than private connection. Instagram's feed is now majority algorithmic and ad-driven, and BeReal has drifted toward gamified prompts rather than genuine daily sharing. In a survey of 600 college-age users we ran in early 2023, 71% said they now share most casual photos in private group chats because they don't trust public feeds with unfiltered moments. Those group chats have terrible photo organization, no lightweight social layer, and no easy way to look back at a shared history."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Contactsheet is a photo app built around small, capped friend groups (up to 30 people) called 'Rolls.' There are no public follower counts, no likes, and no algorithmic ranking — just a chronological feed of what your close friends actually posted, in the order they posted it. Every week, the app auto-generates a 'Contact Sheet' recap, a printable-style grid of everyone's best shots from that week, which drives our core weekly engagement loop."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The US social photo-sharing market spans roughly 260M monthly active users across Instagram, Snapchat, BeReal, and VSCO. We size our addressable market as US college and young-adult users (18–26) who actively share photos socially, roughly 32M people, representing a SAM of about $1.9B in potential subscription and commerce revenue at $60/user/year. Our initial SOM is the ~4.5M students enrolled at the 150 largest US universities, where our campus-first growth strategy is concentrated."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "Nine months post-launch, Contactsheet has 140,000 MAU concentrated in LA, NYC, and Austin, growing roughly 18% month-over-month for the last four months. Week-4 retention sits at 38%, and average posting frequency is 5.2 photos per active user per week. We have a 22,000-person waitlist for expansion campuses and were featured in a TechCrunch roundup on 'post-BeReal' apps in March. A 40-person paid campus ambassador program drove roughly 60% of new signups last quarter."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Maya Reyes (CEO) — 6 years in photo/camera product at VSCO and Snap Inc. Daniel Ohm (CTO) — former Snap infrastructure engineer, built media pipeline systems handling billions of daily uploads. Priya Chandra (Head of Growth) — former Bumble campus growth lead, scaled Bumble's college ambassador program to 200+ schools. Advisor: Ben Katz, former VSCO VP of Product."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Instagram and Snapchat dominate broad social sharing but are optimized for public reach, DMs, and creator content rather than small-group photo albums. BeReal pioneered casual daily sharing but relies on a single forced daily prompt and has seen usage decline sharply after its initial spike. VSCO remains focused on editing and aesthetics rather than social connection. Contactsheet differentiates on capped private groups, chronological feed, and a weekly recap ritual, positioning us between closed photo albums (Apple Shared Albums) and open social feeds."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "Contactsheet is freemium: core sharing and the weekly Contact Sheet recap are free, with a $4.99/month Plus tier offering unlimited photo storage, higher-resolution uploads, and priority access to new Rolls features. We've also launched a physical photo-book and print fulfillment partnership (Printique) that takes a revenue share on printed Contact Sheets, currently converting about 6% of Plus subscribers. Longer term we see brand and campus partnership revenue as a third channel, similar to Snapchat's early campus geofilter model."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 6 months: ship Android app (currently iOS-only), expand to 10 additional university campuses, and launch group video clips within Rolls. Months 6–12: introduce shared physical photo-book subscriptions and expand ambassador program to 500 campuses nationally. Months 12–18: explore international expansion starting with Canada and UK universities, and build a lightweight API for third-party camera app integrations."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising a $3.5M seed round at a $16M pre-money valuation. Funds will go toward: 55% engineering (Android, video, infra scaling), 30% growth and campus ambassador expansion, 15% operations and photo-printing partnership scaling. This raise gives us 18 months of runway to reach 750,000 MAU and prove the subscription/print revenue model ahead of a Series A."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail: cohort retention curves show W1 62%, W4 38%, W12 24%, stabilizing around a durable ~20% long-term retention floor typical of early-stage social apps. Unit economics: blended CAC of $2.10 via campus ambassadors vs. paid channel CAC of $6.40; current LTV estimate of $9.80 over 12 months for free users and $54 for Plus subscribers. Data handling: photos stored on AWS S3 with per-Roll encryption keys; app is COPPA-compliant with 17+ minimum age gate and manual moderation review for reported content within 24 hours."
+    }
+  ]
+}

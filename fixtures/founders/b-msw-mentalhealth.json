@@ -1,0 +1,81 @@
+{
+  "slug": "b-msw-mentalhealth",
+  "archetype": "B",
+  "name": "Maya Thorson",
+  "bio": "Second-year Master of Social Work student at the University of Minnesota, concentrating in community mental health practice. Building CheckPoint, a lightweight peer-support check-in tool, after seeing frontline staff at her field placement clinic drown in disconnected paper logs. First-time founder, currently balancing coursework, a clinical internship, and early customer discovery.",
+  "location": "Minneapolis, MN, US",
+  "background": "BA in Psychology from the University of Wisconsin-Madison (2020), followed by two years as a case management aide at a Milwaukee county behavioral health clinic. Currently in her second year of the MSW program at the University of Minnesota, completing a field placement at a South Minneapolis community mental health clinic where she works directly with peer support specialists. Has no prior startup or engineering experience; all product work to date has been done using no-code tools (Airtable, Google Forms, Twilio) during evenings and clinic downtime.",
+  "handles": {
+    "github": null,
+    "twitter": null,
+    "linkedin": null,
+    "email": "maya.thorson@checkpointcare.io"
+  },
+  "github_profile": null,
+  "application_answers": {
+    "problem": "Community mental health clinics rely heavily on peer support specialists to check in with clients between appointments, but these check-ins are tracked through scattered paper logs, personal cell phones, and memory. Supervisors have no visibility into who has fallen out of contact until a crisis happens, and peer specialists spend hours each week on manual documentation instead of client contact. During my field placement, I watched a peer specialist lose track of a client for three weeks because her check-in notes were in a notebook that got misplaced during a staff transition. This isn't a hypothetical problem for me — it's something I've watched happen repeatedly in a single 20-person clinic.",
+    "why_you": "I'm not approaching this as an outsider studying a market; I'm inside the workflow every week as an MSW field placement student embedded with peer support staff. I built the first version of CheckPoint myself using Airtable and Google Forms because I needed it to survive my own placement, and the peer specialists I work alongside are the ones who asked me to keep building it. My clinical training gives me credibility with the exact buyers (clinical supervisors) I'd need to sell to, which most technical founders wouldn't have.",
+    "traction_summary": "CheckPoint is currently a manual no-code prototype (Airtable + Google Forms + Twilio SMS reminders) used informally by 4 peer support specialists at one Minneapolis clinic to log roughly 60 client check-ins per week, with two additional clinics in the Twin Cities metro asking to pilot it after hearing about it through a regional peer-support listserv.",
+    "ask": "Raising $150,000 in pre-seed funding to hire a part-time contract developer, rebuild the no-code prototype into a real lightweight web app, and run a structured 3-clinic pilot over two semesters while I finish my MSW."
+  },
+  "company": {
+    "name": "CheckPoint",
+    "one_liner": "A simple check-in tracking tool that helps peer support specialists at community mental health clinics stay on top of client contact without drowning in paperwork.",
+    "sector": "mental health",
+    "geography": "Minneapolis, US",
+    "stage": "pre-seed",
+    "url": "https://checkpointcare.io"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Peer support specialists at community mental health clinics are responsible for regular check-ins with dozens of clients, but most clinics have no system for tracking these interactions beyond paper notebooks, personal phones, or memory. When a peer specialist is out sick, changes roles, or simply loses a notebook, weeks of contact history disappear with them. Supervisors can't see who has gone quiet until something goes wrong. At my field placement clinic, one peer specialist lost contact with a client for three weeks because her check-in log was a physical notebook left in a desk during a staffing change. This is a documentation and continuity gap hiding inside a critical safety function."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "CheckPoint is a lightweight, mobile-friendly check-in log built specifically for peer support workflows, not adapted from generic EHR software. Peer specialists log a check-in in under 30 seconds — client, contact method, mood flag, and a short note — and supervisors get a simple dashboard showing who hasn't been reached in the expected window. It's intentionally narrow in scope: no billing, no full clinical charting, just the one workflow peer teams actually struggle with. The current version runs on Airtable, Google Forms, and Twilio SMS reminders as a functioning proof of concept while we validate the workflow before building custom software."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "There are roughly 2,800 community mental health centers in the US employing an estimated 25,000+ certified peer support specialists, a role that has grown sharply as states expand Medicaid reimbursement for peer services. Minnesota alone has over 100 certified peer support providers across community clinics, and the state has increased peer-support reimbursement rates twice since 2021. Existing clinical software (Epic, Credible, other EHRs) is built for billing and licensed clinicians, not for the lightweight, high-frequency check-in workflow peer teams need, leaving a gap for a purpose-built, affordable tool."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "CheckPoint exists today as a manual no-code prototype in active use by 4 peer support specialists at one Minneapolis community clinic, logging approximately 60 client check-ins per week since October. Two additional Twin Cities clinics have asked to pilot the tool after hearing about it through a regional peer-support listserv, and I'm scheduling onboarding conversations with both for early next year. Feedback so far is qualitative but consistent: peer specialists report the SMS reminder feature alone has cut missed check-ins noticeably, though we don't yet have a controlled before/after measurement. This is early, honest traction — one real clinic, real usage, and organic pull from two more, not a scaled product."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Maya Thorson (Founder) is a second-year MSW student at the University of Minnesota with prior experience as a case management aide at a Milwaukee behavioral health clinic, and is currently completing a field placement embedded with the peer support team that inspired CheckPoint. Maya built the current no-code prototype herself and has been the sole point of contact for clinic conversations and pilot coordination. There is no technical co-founder yet; this raise is specifically intended to bring on a part-time contract developer to translate the validated no-code workflow into a real product."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Full EHR platforms like Credible and Epic offer some case-note functionality but are expensive, built for licensed clinicians and billing compliance, and are widely reported by peer specialists as too heavy for a quick daily check-in. General-purpose CRM and case-management tools (e.g., Salesforce Nonprofit Cloud, CaseWorthy) can technically be configured for this, but require IT resources most community clinics don't have. CheckPoint's advantage is narrow scope and speed of adoption — it's designed to be usable by a peer specialist with zero training in under a minute, priced for small nonprofit budgets rather than enterprise health systems."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "CheckPoint plans to charge clinics a flat monthly SaaS fee per site, with sliding-scale pricing for nonprofit community clinics (estimated $150-$400/month depending on team size) rather than per-seat enterprise pricing that would price out smaller organizations. Given the target of 2,800 community mental health centers nationally, even modest penetration (2-3%) would represent a meaningful recurring revenue base. We have not yet charged any clinic — pricing above is a working hypothesis to be tested during the paid pilot phase with our three target clinics."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 2 months: finalize pilot agreements with the two additional interested clinics and formalize measurement (missed check-in rate, staff time saved) at the existing clinic. Months 3-6: hire a part-time contract developer and rebuild the Airtable/Twilio prototype into a standalone web app with the same core workflow. Months 6-9: run a structured, paid 3-clinic pilot across the Twin Cities metro with basic outcome tracking. Months 9-12: use pilot data to refine pricing and begin outreach to a broader set of Minnesota community clinics, aiming to have this running alongside my final year of the MSW program."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "Raising $150,000 in pre-seed funding to fund a part-time contract developer for approximately 9 months, cover basic infrastructure and compliance costs (HIPAA-aware hosting, legal review of a BAA template), and give me the financial runway to reduce outside work and focus on running a proper 3-clinic pilot while finishing my degree. This is a pre-product-market-fit raise intended to get CheckPoint from a validated no-code prototype to a real, pilot-tested tool."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: sample check-in log fields currently used in the Airtable prototype, informal feedback quotes collected from the 4 peer specialists at the pilot clinic, and a rough breakdown of Minnesota peer-support reimbursement policy changes since 2021. A basic wireframe sketch of the planned web app (built with a designer friend, unpaid) is also available but not included here as it is not yet user-tested."
+    }
+  ]
+}

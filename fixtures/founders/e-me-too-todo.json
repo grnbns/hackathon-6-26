@@ -1,0 +1,91 @@
+{
+  "slug": "e-me-too-todo",
+  "archetype": "E",
+  "name": "Dana Whitfield",
+  "bio": "Dana is a former operations coordinator turned solo founder building a to-do list app for 'people who are tired of complicated productivity tools.' This is her first startup and first time building a software product.",
+  "location": "Remote, US (based in Columbus, OH)",
+  "background": "Dana spent six years as an operations coordinator at a regional logistics company and two years as a customer success rep at a SaaS scheduling tool, with no prior engineering or product management experience. She has no formal technical training and has been learning to code via online bootcamp courses over the past eight months while building the current product with a freelance contractor.",
+  "handles": {
+    "github": "danawhitfield",
+    "twitter": "@danabuildslists",
+    "linkedin": "linkedin.com/in/dana-whitfield-ops",
+    "email": "dana@listflowapp.com"
+  },
+  "github_profile": {
+    "login": "danawhitfield",
+    "public_repos": 3,
+    "followers": 4,
+    "bio": "non-technical founder learning to build in public",
+    "top_repo": {
+      "name": "listflow-landing",
+      "stars": 1,
+      "description": "Marketing landing page for ListFlow (Next.js template, lightly modified)"
+    }
+  },
+  "application_answers": {
+    "problem": "People feel overwhelmed by their daily tasks and existing to-do list apps are 'cluttered' or 'not intuitive.' Dana says she personally has tried Todoist, Things, and Apple Reminders and none of them 'quite fit her workflow.' No specific user research, interviews, or quantified pain point beyond personal frustration has been cited.",
+    "why_you": "Dana has felt disorganized for years and believes she understands what 'normal people' want in a to-do app better than engineers who build overly complex tools. She has been using her own app daily for two months and says her mom and two friends also like it.",
+    "traction_summary": "The app has been live for six weeks with 140 downloads (mostly from a Product Hunt launch and friends-and-family sharing), of which roughly 18 users opened the app more than three times.",
+    "ask": "Raising $250,000 pre-seed to hire a full-time engineer and run paid social ads to grow downloads, though no specific CAC, retention target, or monetization test has been defined."
+  },
+  "company": {
+    "name": "ListFlow",
+    "one_liner": "A simple, clean to-do list app for people who feel overwhelmed by other to-do list apps.",
+    "sector": "productivity",
+    "geography": "Remote, US",
+    "stage": "pre-seed",
+    "url": "https://listflowapp.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Millions of people use to-do lists every day but feel frustrated by apps that are 'too complicated' or 'not intuitive.' Existing tools like Todoist, Things, TickTick, and Apple Reminders pack in features that most users never touch. This leads to abandoned task lists and lower productivity. Users want something simple that 'just works' without a learning curve."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "ListFlow is a minimalist to-do list app with a clean interface and no unnecessary features. Users can add tasks, check them off, and organize them into simple lists. The app focuses on speed and simplicity rather than integrations, automations, or collaboration features. We believe less is more when it comes to personal task management."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The global productivity software market is valued at over $58 billion and growing, with millions of consumers using to-do list apps daily. Todoist alone has over 30 million users, showing strong demand for task management tools. We believe there is room for a simpler alternative aimed at everyday consumers rather than power users. Our target market is anyone who has downloaded a to-do app and stopped using it within a week."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "ListFlow launched six weeks ago on Product Hunt and has 140 total downloads. About 18 users have opened the app more than three times since installing it. We have not yet implemented analytics for task-completion rates or day-30 retention. Feedback so far has been informal, gathered through direct messages and conversations with friends and family who tried the app."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Dana Whitfield (Founder & CEO) has six years of operations experience and two years in SaaS customer success, and has been learning to code for the past eight months. The current app was built with the help of a part-time freelance contractor found through Upwork. There are no other full-time team members at this time."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Direct competitors include Todoist, Things 3, TickTick, Microsoft To Do, and Apple Reminders, all of which are free or low-cost and have millions of established users. ListFlow's main differentiation is a simpler design, though several of these competitors also offer minimalist modes or 'simple list' views. We have not conducted a formal feature-by-feature comparison or identified a specific underserved segment these incumbents fail to address."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "ListFlow is currently free to use with no monetization in place. The long-term plan is to introduce a premium subscription tier (~$4.99/month) for features such as themes and reminders, though these features have not been scoped or validated with users. No pricing tests, willingness-to-pay research, or paying customers exist today."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: grow downloads through paid social ads and influencer partnerships. Months 4-6: build a premium tier with themes and recurring tasks. Months 7-12: explore a web app version and basic team-sharing features. Specific milestones, success metrics, and budget allocation for each phase have not yet been defined."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising $250,000 in pre-seed funding to hire one full-time engineer and fund a paid user-acquisition campaign over the next 12 months. This capital would extend our runway to roughly 18 months at a lean burn rate. We have not yet defined specific growth or retention targets tied to this funding."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Supporting materials include screenshots of the ListFlow app interface, the original Product Hunt launch page, and a short list of informal quotes from early friends-and-family users. No cohort retention charts, user interview transcripts, or third-party market research reports are currently available."
+    }
+  ]
+}

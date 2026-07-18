@@ -1,0 +1,91 @@
+{
+  "slug": "e-oversaturated-nodiff",
+  "archetype": "E",
+  "name": "Jordan Ellis",
+  "bio": "Jordan is a former corporate recruiter turned solo founder trying to make job applications less painful with AI. After years of reading thousands of resumes, Jordan decided to build a tool that writes them instead.",
+  "location": "Remote, US (based in Austin, TX)",
+  "background": "B.A. in Communications from University of Texas at Austin. Spent 4 years as a corporate recruiter at a mid-size staffing agency, then 2 years in product marketing at a HR SaaS company before leaving to build a startup full-time. No prior startup or engineering experience; the current MVP was built with a part-time contract developer using the OpenAI API.",
+  "handles": {
+    "github": "jellis-builds",
+    "twitter": "@jordanbuilds",
+    "linkedin": "linkedin.com/in/jordanellis-recruit",
+    "email": "jordan@resumeforgeai.com"
+  },
+  "github_profile": {
+    "login": "jellis-builds",
+    "public_repos": 3,
+    "followers": 6,
+    "bio": "non-technical founder, tinkering with AI tools",
+    "top_repo": {
+      "name": "resumeforge-landing",
+      "stars": 2,
+      "description": "Marketing landing page for ResumeForge AI (Next.js template, mostly unmodified)"
+    }
+  },
+  "application_answers": {
+    "problem": "Writing a resume is stressful and time-consuming, and most people don't know how to describe their own experience in a compelling way. Job seekers often bounce between generic templates and conflicting advice from the internet. We believe there's a big opportunity to make this easier with AI.",
+    "why_you": "As a former recruiter, I've read thousands of resumes and know what doesn't work. I'm building the product I wish candidates had used when I was screening them.",
+    "traction_summary": "We've been live for 3 months with about 4,000 waitlist signups from a few Reddit and TikTok posts, and roughly 220 people have converted to a paid plan, generating about $2,000 in MRR.",
+    "ask": "We're raising a $500K pre-seed round to hire one full-time engineer and spend on paid acquisition to grow the paid user base beyond our current organic channels."
+  },
+  "company": {
+    "name": "ResumeForge AI",
+    "one_liner": "AI-powered resume builder that writes tailored resumes in seconds.",
+    "sector": "Consumer AI",
+    "geography": "Remote, US",
+    "stage": "Pre-seed",
+    "url": "https://resumeforgeai.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Millions of people apply to jobs every year and most of them struggle to write a resume that gets noticed. Existing templates are generic and don't adapt to the applicant's actual experience or the job they're applying for. People spend hours tweaking bullet points and still aren't confident their resume stands out. This leads to frustration, lower application quality, and missed opportunities."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "ResumeForge AI lets users paste in their work history and a target job description, and generates a tailored, professionally formatted resume in under a minute. The tool uses GPT-4 under the hood with prompt templates we've refined based on recruiter best practices. Users can regenerate bullet points, adjust tone, and export to PDF or Word. Our goal is to make resume writing as easy as filling out a form."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "Roughly 150 million people in the US actively search for jobs each year, and the broader career services market (resume writing, coaching, templates) is estimated at several billion dollars annually. AI adoption in consumer productivity tools is growing quickly, and job seekers are increasingly comfortable using AI writing assistants. We believe even a small share of this market represents a meaningful business."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We launched a public beta 3 months ago after posting on Reddit's r/jobs and a few TikTok videos. We've collected about 4,000 waitlist signups and converted roughly 220 to paid subscriptions at $9/month, putting us at about $2,000 in MRR. Month-over-month growth has been modest, around 8-10%, and we haven't yet run any paid acquisition."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Jordan Ellis (Founder/CEO) spent 4 years as a corporate recruiter and 2 years in product marketing at an HR SaaS company before starting ResumeForge AI. Jordan handles product, marketing, and customer support, and works with a part-time contract developer to maintain the app. There is currently no full-time technical co-founder."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "The resume-builder space includes established players like Kickresume, Rezi, Teal, Zety, and Novoresume, several of which already offer AI-generated content. We differentiate primarily through a friendlier, more conversational tone in the generated resumes and a simpler onboarding flow. We don't currently have proprietary data, a unique distribution channel, or technology that competitors couldn't replicate."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We use a freemium model: users get one free resume generation, then pay $9/month for unlimited generations and export options, or $29 for a one-time lifetime unlock. Average revenue per paying user is currently about $9/month. We haven't yet tested pricing elasticity or annual plans."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: add a cover letter generator and LinkedIn 'About' section rewriter. Next 6 months: build a Chrome extension that auto-fills job applications. Next 12 months: explore a B2B offering for career coaches and university career centers, though this has not been validated with any customers yet."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising a $500,000 pre-seed round to hire one full-time engineer, cover 12 months of runway, and test paid acquisition channels (Meta and TikTok ads) to grow beyond organic signups. This would take us from $2,000 to a targeted $15,000 MRR within 12 months, though this projection has not been validated with paid marketing data yet."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional metrics: average session time is 6 minutes, free-to-paid conversion rate is approximately 5.5%, and monthly churn is around 12%. We have collected a handful of informal testimonials from beta users praising the speed of resume generation, though we have not run structured NPS surveys or formal case studies."
+    }
+  ]
+}

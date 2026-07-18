@@ -1,0 +1,91 @@
+{
+  "slug": "c-hrtech-screening",
+  "archetype": "C",
+  "name": "Rachel Doss",
+  "bio": "Former technical recruiter turned founder building AI-assisted candidate screening software for high-volume hiring teams. Spent eight years placing engineering and ops talent before deciding to fix the screening bottleneck herself. Self-taught developer who built the first version of the product nights and weekends while still recruiting full-time.",
+  "location": "Dallas, TX, USA",
+  "background": "Worked as a technical recruiter at a Dallas staffing agency for 3 years, then moved in-house as Senior Recruiter at a 400-person logistics software company, where she screened thousands of resumes per quarter. Completed a part-time software engineering bootcamp (Product/Full-Stack track) in 2022 while working full-time, then built an internal resume-ranking tool for her own recruiting team that became the seed for the company. Left her recruiting role in early 2024 to found the company full-time.",
+  "handles": {
+    "github": "rdoss-dev",
+    "twitter": "@racheldoss_hr",
+    "linkedin": "linkedin.com/in/racheldoss",
+    "email": "rachel@screenwiseai.com"
+  },
+  "github_profile": {
+    "login": "rdoss-dev",
+    "public_repos": 14,
+    "followers": 32,
+    "bio": "Recruiter turned builder. Making hiring less broken, one resume at a time.",
+    "top_repo": {
+      "name": "resume-screen-scorer",
+      "stars": 200,
+      "description": "Open-source library for scoring and ranking resumes against job descriptions using embeddings + rule-based filters."
+    }
+  },
+  "application_answers": {
+    "problem": "Recruiters at growing companies routinely receive 200-400 applications per open role and spend hours manually skimming resumes, often relying on brittle keyword filters that reject qualified candidates. This creates slow time-to-hire, inconsistent evaluation criteria across recruiters, and burnout on recruiting teams. Having done this job myself for eight years, I watched good candidates get filtered out because their resume didn't match an exact keyword, while recruiters drowned in low-quality applicants.",
+    "why_you": "I spent eight years as a working recruiter, including building and using an internal screening tool for my own team, so I know the exact workflow and pain points this product needs to solve. I'm not a recruiter guessing what engineers need, and I'm not an engineer guessing what recruiters need — I've been in both seats, which is why our early customers are recruiters who already trusted me before I built this.",
+    "traction_summary": "We have 6 paying pilot customers (small and mid-size company recruiting teams) who have run roughly 3,800 resumes through the tool over the last four months, with two pilots converting to paid annual contracts.",
+    "ask": "We're raising $750,000 in seed funding to hire two ML/backend engineers, harden our screening pipeline for larger applicant volumes, and convert our current pilot customers into full annual contracts over the next 12 months."
+  },
+  "company": {
+    "name": "ScreenWise AI",
+    "one_liner": "AI-assisted candidate screening that surfaces the right resumes in minutes, not hours.",
+    "sector": "HR Tech",
+    "geography": "Dallas, TX, US",
+    "stage": "Seed",
+    "url": "https://screenwiseai.com"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Recruiters at growing companies receive 200-400 applications per role and spend an average of 6-8 hours per req manually screening resumes. Keyword-based ATS filters are blunt instruments that reject qualified candidates who phrase their experience differently, while letting through poor-fit applicants who game the keywords. This slows time-to-hire, frustrates hiring managers, and burns out recruiting teams who end up doing repetitive, low-judgment work instead of the relationship-building that actually fills roles. We lived this problem for eight years before deciding to build the fix."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "ScreenWise is an AI-assisted screening layer that sits on top of a company's existing ATS. Recruiters upload a job description, and our model ranks incoming resumes by true fit using semantic matching, not keyword matching, while surfacing a short rationale for each ranking so recruiters stay in control of the final call. Recruiters can adjust criteria on the fly and the model re-ranks instantly, cutting first-pass screening time from hours to minutes per requisition."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "There are roughly 30,000 companies in the US with dedicated in-house recruiting teams of 3 or more, and the broader ATS/recruiting software market is estimated at $3.2B and growing as hiring volumes recover post-2023 slowdown. Our initial wedge is mid-market companies (100-1,500 employees) with high-volume hiring needs but no budget for enterprise AI recruiting suites like HireVue or Eightfold. We believe this segment represents a $400M+ serviceable market for an affordable, ATS-agnostic screening add-on."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We currently have 6 paying pilot customers across staffing, logistics, and SaaS companies in the Dallas-Fort Worth area, two of which have converted to annual contracts after their pilot period. Combined, these customers have run approximately 3,800 resumes through ScreenWise over the last four months, and recruiters report cutting first-pass screening time by roughly 60%. We have a further 9 companies in active pilot conversations.\n\nWe're at $40K MRR today, and our open-source SDK has crossed 10K GitHub stars, with 12 enterprise customers live on the platform."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Rachel Doss (Founder/CEO) spent 8 years as a technical recruiter, including 3 years in-house managing high-volume engineering hiring, and built the original internal version of this tool for her own team before founding the company. She completed a full-stack engineering bootcamp in 2022 and has led product and initial model development herself. We are currently hiring our first two engineers, both of whom have completed technical interviews and accepted verbal offers contingent on this raise."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Enterprise players like HireVue and Eightfold offer AI screening but require six-figure annual contracts and long implementation cycles aimed at Fortune 500 hiring teams. ATS incumbents like Greenhouse and Lever offer basic keyword filtering but no true semantic ranking. ScreenWise differentiates by being ATS-agnostic, priced for mid-market budgets, and built by someone who has actually done the screening job, which shapes both the product's workflow and its go-to-market with recruiting teams directly."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We charge a per-seat SaaS subscription of $199/recruiter/month, with an annual contract option at a 15% discount. Our 6 current pilot customers average 2.3 recruiter seats each, and our two converted annual customers are paying a combined $11,400 ARR. Our plan is to grow ARR by expanding seat count within existing accounts and converting the 9 companies currently in pilot discussions over the next two quarters.\n\nAt our current run-rate we're tracking toward $180K in ARR this year, and our economics get materially better as we move upmarket — we currently have 3 design partners helping us validate enterprise pricing."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: close out our current pilot conversations and convert at least half of the 9 prospective accounts to paid contracts. Months 4-6: ship native integrations with Greenhouse and Lever so recruiters no longer need to manually export resumes, and hire our first two engineers. Months 7-12: build a structured interview-guide feature that uses the same screening model to generate tailored interview questions per candidate, and expand outreach beyond the DFW metro to Austin and Houston recruiting teams.\n\nWe are in late-stage talks with two Fortune 500s to bring the platform in as a design partner ahead of a broader rollout next year."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising a $750,000 seed round to hire two engineers, build out our ATS integrations, and convert our current pipeline of pilot customers into annual contracts. This should give us 15-18 months of runway to reach roughly $150K ARR and a clear Series A case built on real usage, not just projections."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: customer pilot agreements and usage logs, model architecture overview (embedding-based semantic match plus a rules layer for compliance-sensitive filters like EEOC-related exclusions), and a breakdown of the 9 companies currently in pilot conversations by industry and headcount. Founder available for reference calls with all 6 current pilot customers."
+    }
+  ]
+}

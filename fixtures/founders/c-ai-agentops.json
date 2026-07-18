@@ -1,0 +1,91 @@
+{
+  "slug": "c-ai-agentops",
+  "archetype": "C",
+  "name": "Maya Chen",
+  "bio": "Second-time founder building Argus AI, an observability platform purpose-built for monitoring autonomous AI agents in production. Former SRE and founder of Loopmetrics, an infrastructure monitoring startup acquired in 2021. Based in San Francisco, still writes code and answers her own support tickets.",
+  "location": "San Francisco, CA, USA",
+  "background": "BS in Computer Science from UC Berkeley (2014). Worked as a site reliability engineer at a mid-size fintech company before founding Loopmetrics in 2018, a microservices monitoring startup that was acquired by a larger observability vendor in 2021. Spent 18 months as an engineering lead on an internal AI infrastructure team before starting Argus AI in early 2024.",
+  "handles": {
+    "github": "mayachen-dev",
+    "twitter": "@mayachen_ai",
+    "linkedin": "linkedin.com/in/mayachendev",
+    "email": "maya@argusai.dev"
+  },
+  "github_profile": {
+    "login": "mayachen-dev",
+    "public_repos": 41,
+    "followers": 387,
+    "bio": "Building Argus AI (agent observability). Previously founded Loopmetrics (acquired 2021). SRE turned founder.",
+    "top_repo": {
+      "name": "agent-trace-sdk",
+      "stars": 200,
+      "description": "Open-source instrumentation SDK for tracing multi-step LLM agent workflows, tool calls, and completions."
+    }
+  },
+  "application_answers": {
+    "problem": "Teams shipping autonomous AI agents have almost no visibility into what those agents actually do once deployed. Agents fail silently: they loop, call the wrong tools, hallucinate intermediate steps, or quietly burn through token budgets, and existing APM tools weren't built to trace multi-step, non-deterministic agent behavior. Engineering teams currently stitch together logs, notebooks, and Slack screenshots to debug agent incidents after the fact.",
+    "why_you": "I spent three years running production monitoring infrastructure as an SRE, then built and sold Loopmetrics, a monitoring startup, so I've lived through the pain of instrumenting distributed systems twice. My cofounder built internal agent-tracing tools at a large AI lab, and we've spent the last year building the tool we both wished existed when agents started shipping to production.",
+    "traction_summary": "We've been live for eight months with 19 paying teams and roughly $52K in ARR, including two Series B-stage AI companies running us as their default agent observability layer.",
+    "ask": "We're raising a $3.5M seed to extend runway to ~20 months, grow the engineering team from 4 to 10, and build out anomaly detection and SOC2 compliance to unlock enterprise deals already in our pipeline."
+  },
+  "company": {
+    "name": "Argus AI",
+    "one_liner": "Observability for autonomous AI agents in production.",
+    "sector": "AI infra",
+    "geography": "San Francisco, US",
+    "stage": "seed",
+    "url": "https://argusai.dev"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "AI agents are moving from demos into production, but teams have no reliable way to see what an agent actually did when something goes wrong. Agents loop indefinitely, call the wrong tools, hallucinate reasoning steps, or spike API costs overnight with no alerting in place. Traditional APM tools trace deterministic request paths; they were never designed for non-deterministic, multi-step agent workflows spanning multiple LLM calls and tool invocations. Today, engineers debug agent incidents by manually replaying logs and screenshotting chat transcripts, which doesn't scale past a handful of agents."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Argus AI is a drop-in SDK and dashboard that traces every step of an agent's execution: LLM calls, tool invocations, retries, and final outputs. We automatically flag anomalies like infinite loops, cost spikes, and low-confidence hallucinations, and route alerts to Slack or PagerDuty in real time. Engineers get a full replay view of any agent run, so debugging a failed multi-step task takes minutes instead of hours. Integration takes under 15 minutes for most Python or TypeScript agent frameworks, including LangChain, LlamaIndex, and custom orchestration code."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "AI observability is an emerging subcategory within the broader $18B application performance monitoring market, and analysts expect agent-specific tooling to be one of its fastest-growing segments as agentic workflows move into production over the next three years. Our immediate wedge is engineering teams at Series A-C startups building customer-facing or internal automation agents, roughly 3,000-4,000 companies in North America today by our estimate. As larger enterprises adopt agentic automation, we expect the addressable buyer base to expand into platform and DevOps teams at Fortune 1000 companies."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We launched our SDK in private beta eight months ago and now have 19 paying customers generating roughly $52K in ARR, up from $9K ARR six months ago. Two of our design partners are Series B-stage AI companies running Argus as the default observability layer across their production agent fleet. Our platform currently processes about 2.1 million agent spans per day, and weekly active usage among paying teams has grown month over month since launch.\n\nWe're at $40K MRR today, and our open-source SDK has crossed 10K GitHub stars, with 12 enterprise customers live on the platform."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Maya Chen (CEO) previously founded Loopmetrics, a microservices monitoring startup acquired in 2021, and spent three years as an SRE before that. Dev Patel (CTO) spent four years building internal agent and pipeline monitoring tools at a major AI research lab and led a team of six infrastructure engineers there. Both founders have shipped production observability tooling used by hundreds of engineering teams prior to Argus, and the current team includes two additional engineers hired from observability and ML infra backgrounds."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "General-purpose LLM observability tools like LangSmith, Arize, and Helicone focus primarily on single-call tracing and prompt evaluation, while Datadog's LLM Observability module bolts agent support onto a broader APM product. Argus is built specifically for multi-step agent execution: we trace tool calls, sub-agent delegation, and long-running task chains natively, not as an add-on. Our anomaly detection models are trained specifically on agent failure patterns like loop detection and tool-call mismatches, which is a narrower and more defensible wedge than general LLM logging."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "We charge usage-based pricing on top of a monthly platform fee: Starter at $499/month includes up to 500K traced spans, Growth at $2,500/month includes up to 5M spans plus anomaly alerting, and Enterprise is custom-priced with SSO, SOC2 support, and dedicated onboarding. Current blended average contract value is roughly $2,300/month across paying customers. We expect gross margins in the mid-70s once we move off managed vector-store infrastructure onto our own storage layer next quarter.\n\nAt our current run-rate we're tracking toward $180K in ARR this year, and our economics get materially better as we move upmarket — we currently have 3 design partners helping us validate enterprise pricing."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Over the next two quarters we plan to ship automated anomaly detection for cost and hallucination spikes, multi-agent dependency graphs, and a self-serve onboarding flow to reduce sales-assisted setup time. We're targeting SOC2 Type I certification within 6 months to unlock enterprise pilots currently blocked on compliance. In parallel we're building native integrations for CrewAI and AutoGen, and plan to open-source a lightweight version of our tracing SDK to grow developer adoption.\n\nWe are in late-stage talks with two Fortune 500s to bring the platform in as a design partner ahead of a broader rollout next year."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising a $3.5M seed round to extend runway to roughly 20 months. Funds will go toward growing engineering from 4 to 10 people, building out anomaly detection and compliance features, and expanding go-to-market with a dedicated sales hire. We're targeting a close in the next 6-8 weeks and have soft commitments for part of the round from existing angel investors."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional detail available on request: technical architecture diagram showing our span ingestion pipeline and anomaly detection model, customer reference list (logos withheld pending permission), and a breakdown of current ARR by tier. Advisors include a former VP of Engineering at a major observability company and an early engineer from an AI agent framework project. Full data room includes cohort retention, churn detail, and infrastructure cost breakdown."
+    }
+  ]
+}

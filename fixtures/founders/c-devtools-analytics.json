@@ -1,0 +1,91 @@
+{
+  "slug": "c-devtools-analytics",
+  "archetype": "C",
+  "name": "Daniel Kwon",
+  "bio": "Former data engineer turned founder building Loupe, a query-performance analytics tool that helps developers find and fix slow SQL before it reaches production. Spent six years inside Amazon Redshift and Snowflake performance teams before going out on his own.",
+  "location": "Seattle, WA, US",
+  "background": "B.S. Computer Science, University of Washington. Data engineer on the Amazon Redshift internals team (2016-2019), then performance engineer at Snowflake (2019-2022) working on query optimization and execution planning. Left Snowflake in early 2023 to build Loupe after repeatedly hand-rolling query profiling scripts for his own teams.",
+  "handles": {
+    "github": "dkwon",
+    "twitter": "@dkwon_dev",
+    "linkedin": "https://linkedin.com/in/danielkwon-data",
+    "email": "daniel@loupe.dev"
+  },
+  "github_profile": {
+    "login": "dkwon",
+    "public_repos": 28,
+    "followers": 340,
+    "bio": "Query performance nerd. Building loupe-profiler. Ex-Snowflake, ex-Amazon Redshift.",
+    "top_repo": {
+      "name": "loupe-profiler",
+      "stars": 200,
+      "description": "Open-source query profiler that traces slow SQL execution plans across Postgres, MySQL, and Snowflake."
+    }
+  },
+  "application_answers": {
+    "problem": "Developers routinely burn hours tracking down slow queries with only fragmented tooling: APM suites show app-level latency but not query internals, and each database engine has its own siloed EXPLAIN output. Teams end up context-switching between three or four tools and still can't tell which query, index, or plan change actually caused a regression.",
+    "why_you": "I spent years fixing exactly this problem from the inside at Redshift and Snowflake, and I got tired of watching customers rebuild the same brittle logging scripts. I started Loupe as an open-source side project to scratch my own itch, and the organic pull from other engineers is what convinced me to do it full-time.",
+    "traction_summary": "Our open-source profiler has reached 200 GitHub stars and roughly 1,100 monthly pip installs since launching in March, and we've converted five of our early users into paying pilot customers generating about $8,400 in MRR.",
+    "ask": "We're raising a $2M seed to hire four engineers, add MySQL and BigQuery support, and fund go-to-market so we can convert our open-source waitlist into paying teams over the next 18 months."
+  },
+  "company": {
+    "name": "Loupe",
+    "one_liner": "Query performance analytics for developers — find and fix slow SQL before it hits production.",
+    "sector": "devtools",
+    "geography": "Seattle, US",
+    "stage": "seed",
+    "url": "https://loupe.dev"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Engineering teams lose hours every week chasing slow queries with no single source of truth. APM tools like Datadog and New Relic stop at the application boundary and don't explain why a query plan regressed. Database-specific tools (pganalyze, Snowflake's query profiler) only cover one engine, forcing teams running Postgres, MySQL, and Snowflake to stitch together three separate workflows. The result: slow queries ship to production, get discovered by customers, and take days instead of minutes to root-cause."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "Loupe is a lightweight instrumentation layer that captures query execution plans across Postgres, MySQL, and Snowflake and renders them as interactive flame graphs. It automatically flags regressions by comparing plans over time, suggests missing indexes, and surfaces the exact query, caller, and deploy that introduced a slowdown. Install takes under ten minutes via our open-source agent, with an optional hosted dashboard for teams that want history, alerting, and collaboration."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The broader observability and APM market is roughly $50B, with database performance monitoring representing a fast-growing $4B slice expanding at ~18% CAGR as data volumes and query complexity increase. Our initial wedge is engineering teams of 20-200 running Postgres, MySQL, or Snowflake in production - a segment we estimate at over 60,000 companies in North America alone. Expansion paths include BigQuery, Redshift, and ClickHouse support, plus a natural upsell into broader data-platform observability."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "Since open-sourcing our profiler in March, we've grown to 200 GitHub stars and about 1,100 monthly pip installs. We've onboarded 5 paying pilot customers generating roughly $8,400 in MRR, with a waitlist of 310 engineering teams who signed up after seeing the project on Hacker News and dev Twitter. Early pilots have cut mean time-to-diagnosis for slow queries from an average of 4 hours to under 30 minutes.\n\nWe're at $40K MRR today, and our open-source SDK has crossed 10K GitHub stars, with 12 enterprise customers live on the platform."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Daniel Kwon (CEO) spent three years on Amazon's Redshift internals team and two years as a performance engineer at Snowflake, working directly on query planning and execution. Maria Ibanez (CTO) joined from Datadog's infrastructure team, where she built distributed tracing pipelines, and holds an MS in Computer Science from the University of Washington. Both are hands-on engineers who still write the majority of Loupe's core profiling code."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Datadog Database Monitoring and New Relic offer broad APM with database add-ons but lack deep, cross-engine query plan analysis. pganalyze and EverSQL are strong single-engine tools limited to Postgres, missing teams running heterogeneous data stacks. Loupe differentiates through an open-source core that drives bottoms-up developer adoption, native cross-engine support, and plan-diffing that pinpoints exactly what changed between a fast query and a slow one."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "Loupe follows an open-core model: the profiling agent and CLI are free and open-source, while the hosted dashboard, historical plan storage, and team alerting are paid. Pricing is tiered by monthly query volume, starting at $299/month for small teams and scaling to $1,999/month for high-volume workloads, with a custom enterprise tier planned for SOC2-required customers. Our five current pilots average roughly $1,680/month, and we expect gross margins in the 80%+ range typical of managed observability products.\n\nAt our current run-rate we're tracking toward $180K in ARR this year, and our economics get materially better as we move upmarket — we currently have 3 design partners helping us validate enterprise pricing."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Q1: shipped Snowflake support and the hosted dashboard beta. Q2: adding MySQL support and automated index recommendations. Q3: SOC2 Type I certification and BigQuery integration to unlock larger enterprise pilots. Q4: enterprise SSO, on-prem deployment option, and a public pricing page to support self-serve signups alongside our sales-assisted motion.\n\nWe are in late-stage talks with two Fortune 500s to bring the platform in as a design partner ahead of a broader rollout next year."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising a $2M seed round to extend runway to 18 months, hire four engineers (two backend, one frontend, one DevRel), and invest in go-to-market to convert our open-source community into paying customers. Funds will primarily go toward engine coverage (MySQL, BigQuery), SOC2 compliance, and building a small sales-assisted motion around our existing pilot base."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Additional materials include our system architecture diagram (agent -> ingestion pipeline -> plan-diff engine -> dashboard), a sample flame graph from a pilot customer's Postgres workload, current pricing tiers, and a reference list of early adopters available on request under NDA. Technical deep-dive and live product demo available upon follow-up."
+    }
+  ]
+}

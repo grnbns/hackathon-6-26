@@ -1,0 +1,91 @@
+{
+  "slug": "e-no-market-evidence",
+  "archetype": "E",
+  "name": "Derek Voss",
+  "bio": "Backend engineer by day and competitive yo-yo player by night, Derek has spent the last two years building a trick-logging app for his local throwing club. He is a fixture at Austin-area yo-yo meetups and has run the club's Discord server since 2021.",
+  "location": "Austin, TX",
+  "background": "B.S. in Computer Science from Texas State University (2016). Spent six years as a backend engineer at a mid-size logistics software company, most recently as a senior engineer working on internal tooling. Has competed in regional yo-yo contests since 2018 and helps organize a ~30-person local throwing meetup. Started building SpinLog nights and weekends in early 2023 after friends in the meetup asked for a way to track combos.",
+  "handles": {
+    "github": "dvoss-yo",
+    "twitter": "@dvoss_throws",
+    "linkedin": "linkedin.com/in/derekvoss-eng",
+    "email": "derek@spinlog.app"
+  },
+  "github_profile": {
+    "login": "dvoss-yo",
+    "public_repos": 14,
+    "followers": 22,
+    "bio": "Software engineer. Yo-yo player. Building tools for throwers.",
+    "top_repo": {
+      "name": "spinlog-core",
+      "stars": 9,
+      "description": "Open-source data schema and CLI for logging yo-yo tricks, combos, and practice sessions."
+    }
+  },
+  "application_answers": {
+    "problem": "Competitive and hobbyist yo-yo players currently track practice sessions, combos, and trick progress using a mix of notebooks, spreadsheets, and scattered YouTube comments. There's no dedicated tool for logging tricks, sharing combo sequences, or tracking progress toward contest divisions. This makes it hard for throwers to see improvement over time or share reproducible combo notation with each other.",
+    "why_you": "Derek has been part of the competitive yo-yo scene for six years and personally felt this gap while training for regional contests. He's a working software engineer who has already shipped a working beta to his own meetup group. No formal validation exists yet outside his direct social circle.",
+    "traction_summary": "42 active users, all recruited from Derek's local yo-yo club and Discord server; zero paying customers and no usage outside personal network to date.",
+    "ask": "Raising $150,000 pre-seed to cover 12 months of Derek's living expenses and basic hosting costs while he builds out v2 features and tries to grow the user base beyond his existing community."
+  },
+  "company": {
+    "name": "SpinLog",
+    "one_liner": "A training log and trick-sharing app for competitive yo-yo players.",
+    "sector": "consumer",
+    "geography": "Remote, US",
+    "stage": "pre-seed",
+    "url": "https://spinlog.app"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Yo-yo players have no good way to track their practice, log tricks and combos, or measure progress over time. Most throwers use notebooks, phone notes, or nothing at all. Combo sequences get shared informally in Discord servers and YouTube comments, where they're hard to find later. There's no shared vocabulary or format for describing tricks that would let players compare notes or track improvement across a season."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "SpinLog is a mobile app where yo-yo players log practice sessions, tag tricks by name and difficulty, and build combo sequences using a simple notation system. Users can mark tricks as 'landed' or 'in progress' and see a visual history of their practice over time. The app also lets players share combos with friends via a link, so trick sequences don't get lost in chat scrollback."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "The global yo-yo market is estimated at roughly $500M annually across hardware sales, with an active competitive scene organized around events like the World Yo-Yo Contest. We estimate there are 15,000-20,000 serious hobbyist and competitive throwers worldwide who attend contests or organized meetups. Our initial focus is the US competitive scene, which we estimate at a few thousand active contest-goers."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "SpinLog has been in private beta since early 2023 with 42 active users, all recruited from Derek's Austin-area yo-yo meetup and its associated Discord server. There is no revenue and no paying customers yet. The companion open-source trick-notation library has 9 GitHub stars. We have not yet run any marketing outside our existing community and have no signed distribution partnerships with yo-yo brands, clubs, or contest organizers."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Derek Voss (Founder/CEO) is a senior backend engineer with six years of professional experience and a competitive thrower for six years. He is currently the sole full-time person on the project, building and maintaining the app himself. An unpaid advisor, a regional-level competitive player, provides informal feedback on trick taxonomy but is not otherwise involved in operations. There is no co-founder, and no plans yet to hire."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Today, throwers use general-purpose tools like Notes apps, spreadsheets, and paper notebooks, plus informal sharing in Discord and YouTube comments. General fitness and habit-tracking apps (Strava, Streaks) are sometimes repurposed but aren't built for trick notation. We believe there is no direct competitor building a yo-yo-specific logging tool, though we haven't done a formal competitive landscape review or spoken with adjacent hobby-tracking apps (e.g., skateboarding trick logs) to understand how they've grown."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "SpinLog plans to launch as freemium: free trick logging with a $4.99/month subscription for combo-sharing links, advanced stats, and video attachments. We have not yet tested pricing with users and the 5% free-to-paid conversion assumption used in our model is based on general freemium benchmarks rather than any SpinLog-specific data. No payment infrastructure has been built yet."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Q1: Finish core logging and combo-sharing features, expand beta to 150 users via yo-yo Facebook groups and subreddits. Q2: Launch paid tier and reach out to two or three yo-yo brands about co-marketing. Q3: Attend a national yo-yo contest to demo the app in person. Q4: Evaluate whether to pursue further fundraising based on user growth. These milestones are not yet backed by signed partnerships or committed marketing budget."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We are raising $150,000 in pre-seed funding to cover 12 months of runway, primarily Derek's living expenses plus hosting and basic app store costs. Funds would also support attending a couple of yo-yo contests for user acquisition and possibly bringing on a part-time designer. There is no detailed budget breakdown beyond these categories yet."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Beta user base: 42 users, primarily from the Austin Yo-Yo Club (est. 30 members) and an affiliated Discord of ~200 members with unknown overlap. No formal user interviews or surveys have been conducted outside casual conversations at meetups. Market sizing figures are drawn from general hobby-industry estimates and have not been independently verified. No customer letters of intent, pilot agreements, or brand partnerships exist at this time."
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "e-feature-not-company",
+  "archetype": "E",
+  "name": "Devon Marsh",
+  "bio": "Devon is a self-taught full-stack developer who has spent the last five years building internal tools and Slack bots for small startups. He started EmojiPulse after noticing his own team's channel got flooded with 🎉 reactions and thought there might be something interesting in the data.",
+  "location": "Remote, US (based in Boise, ID)",
+  "background": "Devon studied information systems at Boise State (did not finish degree) and spent four years as a mid-level backend engineer at two Series A startups, most recently a logistics SaaS company where he built internal Slack tooling. He has no prior founder experience and has not previously raised outside capital. EmojiPulse began as a weekend hackathon project at a 2023 Slack API hackathon where it won 'Most Fun Hack.'",
+  "handles": {
+    "github": "devonmarsh-dev",
+    "twitter": "@devonbuilds",
+    "linkedin": "linkedin.com/in/devon-marsh-dev",
+    "email": "devon@emojipulse.io"
+  },
+  "github_profile": {
+    "login": "devonmarsh-dev",
+    "public_repos": 14,
+    "followers": 32,
+    "bio": "Backend dev, Slack API tinkerer, building small tools nights and weekends.",
+    "top_repo": {
+      "name": "slack-emoji-bot",
+      "stars": 9,
+      "description": "Simple Slack bot that logs emoji reactions per channel to a Postgres DB."
+    }
+  },
+  "application_answers": {
+    "problem": "Managers and team leads don't have a good way to gauge how engaged or happy their Slack channels are day to day. Surveys are slow and people don't fill them out honestly. Emoji reactions happen constantly and for free, so there might be a signal hiding in there about team sentiment and engagement that nobody is currently capturing.",
+    "why_you": "Devon built the original prototype in a weekend and has spent two years living inside Slack's API doing internal tooling, so he can ship features fast. He's also personally frustrated by not having visibility into his own team's engagement, which is why he built the first version for himself before anyone asked for it.",
+    "traction_summary": "EmojiPulse has been installed in 41 Slack workspaces since a Product Hunt launch four months ago, with 3 workspaces converting to the $9/month paid plan (about $27 MRR total).",
+    "ask": "Raising $250K pre-seed to cover 18 months of runway so Devon can hire one part-time growth marketer and one contract designer while continuing to build out the product himself."
+  },
+  "company": {
+    "name": "EmojiPulse",
+    "one_liner": "A Slack analytics dashboard that tracks emoji reactions to help teams measure engagement and sentiment.",
+    "sector": "productivity",
+    "geography": "Remote, US",
+    "stage": "pre-seed",
+    "url": "https://emojipulse.io"
+  },
+  "deck": [
+    {
+      "slide_number": 1,
+      "title": "Problem",
+      "content": "Team leads have no lightweight way to measure how engaged or happy their Slack channels are. Pulse surveys are slow, low-response, and easy to game. Meanwhile, every Slack workspace generates thousands of emoji reactions a month that go completely unanalyzed. We believe there's a signal in that reaction data that managers currently have zero visibility into."
+    },
+    {
+      "slide_number": 2,
+      "title": "Solution",
+      "content": "EmojiPulse is a Slack app that installs in one click and starts tracking every emoji reaction across your channels. It generates a weekly dashboard showing which channels are 'trending up' or 'trending down' in reaction volume, plus a leaderboard of most-reacted-to messages and top reacting users. No setup, no surveys required."
+    },
+    {
+      "slide_number": 3,
+      "title": "Market",
+      "content": "Slack has over 20 million daily active users across roughly 750,000 paid workspaces. If even 1% of paid workspaces adopted EmojiPulse at $9/month, that would be a $810K/year revenue opportunity. We see this as an entry point into a broader 'team analytics' category that could expand to Microsoft Teams and Discord over time."
+    },
+    {
+      "slide_number": 4,
+      "title": "Traction",
+      "content": "We launched on Product Hunt four months ago and have since been installed in 41 Slack workspaces. 3 of those workspaces have upgraded to our $9/month paid plan, generating roughly $27 in current MRR. We've had about 400 unique visitors to our landing page and a handful of positive comments in the Product Hunt thread."
+    },
+    {
+      "slide_number": 5,
+      "title": "Team",
+      "content": "Devon Marsh (solo founder) is a backend engineer with four years of experience building internal Slack tooling at two prior startups. He built the original EmojiPulse prototype at a Slack API hackathon in 2023. There is currently no co-founder; a former bootcamp classmate has agreed to advise informally on design."
+    },
+    {
+      "slide_number": 6,
+      "title": "Competition",
+      "content": "Direct competitors include Geckoboard and Statsbot, which offer broader Slack analytics but don't focus specifically on reactions. The biggest risk is Slack itself, which already surfaces basic reaction counts and could add emoji analytics to its native admin dashboard at any time. We believe we can move faster than Slack on this specific feature and build a more focused product for team leads."
+    },
+    {
+      "slide_number": 7,
+      "title": "Business Model",
+      "content": "EmojiPulse charges a flat $9/month per workspace, with a free tier limited to 30-day data history. We plan to introduce a $29/month 'team' tier with exportable reports and Slack Enterprise Grid support. Current paid conversion is roughly 7% of installed workspaces."
+    },
+    {
+      "slide_number": 8,
+      "title": "Roadmap",
+      "content": "Next 3 months: ship weekly email digests and a public API. Months 4-9: add sentiment scoring using an LLM to classify reaction context, and launch a Microsoft Teams version. Months 10-18: explore an enterprise tier with SSO and custom reporting for HR teams."
+    },
+    {
+      "slide_number": 9,
+      "title": "Ask",
+      "content": "We're raising $250K in pre-seed funding to extend runway to 18 months. Funds will go toward a part-time growth marketer, a contract designer to improve onboarding, and modest infrastructure costs. Goal is to reach $5K MRR before raising a seed round."
+    },
+    {
+      "slide_number": 10,
+      "title": "Appendix",
+      "content": "Supporting detail: average workspace has 340 emoji reactions/week; top reacted emoji across all workspaces is 🎉 followed by 👍 and ❤️. One early user, a 12-person marketing agency, said 'it's a fun way to see who's most active,' though they have not yet converted to paid. No formal customer interviews or retention cohort data are available yet."
+    }
+  ]
+}
