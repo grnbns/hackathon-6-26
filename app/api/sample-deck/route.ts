@@ -12,6 +12,10 @@ export async function GET() {
       companyName: 'Argus AI',
       founderName: 'Maya Chen',
       github: 'mayachen-dev',
+      oneLiner: 'Observability for autonomous AI agents in production.',
+      sector: 'AI infra',
+      geography: 'San Francisco, US',
+      stage: 'seed',
       deck,
     });
   } catch {

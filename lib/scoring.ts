@@ -405,12 +405,14 @@ export interface AxisResult {
 interface FounderAxisLlm {
   rating: number; // 0..100
   trend: Trend;
+  traits: { trait: string; evidence: string }[];
   rationale: string;
   evidence_signal_ids: string[];
 }
 interface MarketAxisLlm {
   rating: 'bull' | 'neutral' | 'bear';
   trend: Trend;
+  competitors: { name: string; differentiation: string; evidence: string }[];
   swot: { quadrant: 'strength' | 'weakness' | 'opportunity' | 'threat'; bullet: string; evidence: string }[];
   rationale: string;
   evidence_signal_ids: string[];
@@ -418,6 +420,7 @@ interface MarketAxisLlm {
 interface IdeaAxisLlm {
   rating: number; // 0..100
   trend: Trend;
+  evidence_points: { point: string; evidence: string }[];
   pivot_thesis: string;
   rationale: string;
   evidence_signal_ids: string[];
@@ -454,6 +457,7 @@ async function scoreFounderAxis(opp: OpportunityRow): Promise<AxisResult> {
     '',
     priorAxisContext(opp, 'founder'),
     '',
+    'Produce 3-6 specific personal traits (background, domain expertise, notable prior work — not just "strong track record"), each tagged with the evidence signal ID it rests on, or "inference" if it is a reasonable synthesis.',
     TREND_RULE,
   ].join('\n');
 
@@ -463,17 +467,21 @@ async function scoreFounderAxis(opp: OpportunityRow): Promise<AxisResult> {
       'You are scoring the FOUNDER axis (0-100) of a venture opportunity, independently of market or idea. Cite signal IDs; lower confidence in the rationale for anything unsupported; do not invent facts.',
     prompt,
     schemaDescription:
-      '{"rating": number 0-100, "trend": "improving"|"stable"|"declining", "rationale": string, "evidence_signal_ids": string[]}',
+      '{"rating": number 0-100, "trend": "improving"|"stable"|"declining", "traits": [{"trait": string, "evidence": string (signal ID or "inference")}], "rationale": string, "evidence_signal_ids": string[]}',
     opportunityId: opp.id,
     step: 'axis:founder',
-    maxTokens: 1200,
+    maxTokens: 1500,
   });
+
+  const traits = Array.isArray(out.traits) ? out.traits : [];
+  const traitsMd = traits.map((t) => `- ${t.trait} (${t.evidence})`).join('\n');
+  const rationale = [out.rationale ?? '', traitsMd ? `Traits:\n${traitsMd}` : ''].filter(Boolean).join('\n\n');
 
   return {
     axis: 'founder',
     rating: String(Math.round(clamp(out.rating, 0, 100))),
     trend: normalizeTrend(out.trend),
-    rationale: out.rationale ?? '',
+    rationale,
     evidenceSignalIds: Array.isArray(out.evidence_signal_ids) ? out.evidence_signal_ids : [],
   };
 }
@@ -495,6 +503,7 @@ async function scoreMarketAxis(opp: OpportunityRow): Promise<AxisResult> {
     '',
     priorAxisContext(opp, 'market'),
     '',
+    'Identify 2-5 real or highly likely competitors by name (from the signals if named, otherwise well-known category incumbents), each with a one-line differentiation vs this company, tagged with the evidence signal ID or "inference".',
     'Produce AT MOST 6 SWOT bullets total, each <=25 words; tag EACH bullet with the evidence signal ID it rests on, or the literal string "assumption" if it is an inference. Keep the rationale to <=3 sentences.',
     TREND_RULE,
   ].join('\n');
@@ -502,10 +511,10 @@ async function scoreMarketAxis(opp: OpportunityRow): Promise<AxisResult> {
   const out = await llm<MarketAxisLlm>({
     model: 'sonnet',
     system:
-      'You are scoring the MARKET axis of a venture opportunity as bull/neutral/bear, independently of the founder or idea. Every SWOT bullet must be tagged with an evidence signal ID or "assumption". Do not invent facts.',
+      'You are scoring the MARKET axis of a venture opportunity as bull/neutral/bear, independently of the founder or idea. Every SWOT bullet and competitor must be tagged with an evidence signal ID, "assumption", or "inference". Do not invent facts.',
     prompt,
     schemaDescription:
-      '{"rating": "bull"|"neutral"|"bear", "trend": "improving"|"stable"|"declining", "swot": [{"quadrant": "strength"|"weakness"|"opportunity"|"threat", "bullet": string, "evidence": string (signal ID or "assumption")}], "rationale": string, "evidence_signal_ids": string[]}',
+      '{"rating": "bull"|"neutral"|"bear", "trend": "improving"|"stable"|"declining", "competitors": [{"name": string, "differentiation": string, "evidence": string (signal ID, "assumption", or "inference")}], "swot": [{"quadrant": "strength"|"weakness"|"opportunity"|"threat", "bullet": string, "evidence": string (signal ID or "assumption")}], "rationale": string, "evidence_signal_ids": string[]}',
     opportunityId: opp.id,
     step: 'axis:market',
     maxTokens: 3000,
@@ -513,8 +522,16 @@ async function scoreMarketAxis(opp: OpportunityRow): Promise<AxisResult> {
 
   const rating = out.rating === 'bull' || out.rating === 'bear' ? out.rating : 'neutral';
   const swot = Array.isArray(out.swot) ? out.swot : [];
+  const competitors = Array.isArray(out.competitors) ? out.competitors : [];
   const swotMd = swot.map((b) => `- [${b.quadrant}] ${b.bullet} (${b.evidence})`).join('\n');
-  const rationale = [out.rationale ?? '', swotMd].filter(Boolean).join('\n\nSWOT:\n');
+  const competitorsMd = competitors.map((c) => `- ${c.name} — ${c.differentiation} (${c.evidence})`).join('\n');
+  const rationale = [
+    out.rationale ?? '',
+    competitorsMd ? `Competitors:\n${competitorsMd}` : '',
+    swotMd ? `SWOT:\n${swotMd}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n\n');
 
   return {
     axis: 'market',
@@ -540,6 +557,7 @@ async function scoreIdeaAxis(opp: OpportunityRow): Promise<AxisResult> {
     '',
     priorAxisContext(opp, 'idea_vs_market'),
     '',
+    'Produce 3-6 specific evidence-based points on whether this idea fits this market as-is (not vague generalities), each tagged with the evidence signal ID it rests on, or "assumption" if it is an inference.',
     TREND_RULE,
   ].join('\n');
 
@@ -549,13 +567,19 @@ async function scoreIdeaAxis(opp: OpportunityRow): Promise<AxisResult> {
       'You are scoring the IDEA-vs-MARKET axis (0-100) of a venture opportunity, independently of founder or market. Always return a one-sentence pivot_thesis. Cite signal IDs; do not invent facts.',
     prompt,
     schemaDescription:
-      '{"rating": number 0-100, "trend": "improving"|"stable"|"declining", "pivot_thesis": string (one sentence), "rationale": string, "evidence_signal_ids": string[]}',
+      '{"rating": number 0-100, "trend": "improving"|"stable"|"declining", "evidence_points": [{"point": string, "evidence": string (signal ID or "assumption")}], "pivot_thesis": string (one sentence), "rationale": string, "evidence_signal_ids": string[]}',
     opportunityId: opp.id,
     step: 'axis:idea_vs_market',
-    maxTokens: 1200,
+    maxTokens: 1500,
   });
 
-  const rationale = [out.rationale ?? '', out.pivot_thesis ? `Pivot thesis: ${out.pivot_thesis}` : '']
+  const points = Array.isArray(out.evidence_points) ? out.evidence_points : [];
+  const pointsMd = points.map((p) => `- ${p.point} (${p.evidence})`).join('\n');
+  const rationale = [
+    out.rationale ?? '',
+    pointsMd ? `Evidence:\n${pointsMd}` : '',
+    out.pivot_thesis ? `Pivot thesis: ${out.pivot_thesis}` : '',
+  ]
     .filter(Boolean)
     .join('\n\n');
 

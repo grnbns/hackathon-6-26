@@ -10,6 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { getDb } from '@/db';
+import { maybeDraftOutreach } from '@/lib/outreach';
 
 const db = getDb();
 const HOUR = 3_600_000;
@@ -71,25 +72,53 @@ const PLANS: Plan[] = [
 
 // Archetype-C seeded contradictions (mirrors fixtures/contradiction-key.json) rendered as
 // concrete claim rows so the Claims tab proves detection on camera.
-const C_CONTRADICTIONS = (slideId: (n: number) => string, ghId: string) => [
-  { claim_text: 'We are at $40K MRR today.', category: 'revenue', trust: 0.05, label: 'contradicted', evidence: [slideId(4), slideId(7)], note: '$40K MRR implies ~$480K ARR run-rate, but the Business Model slide states the company is tracking toward only $180K ARR this year.' },
-  { claim_text: 'Our open-source SDK has crossed 10K GitHub stars.', category: 'traction', trust: 0.03, label: 'contradicted', evidence: [slideId(4), ghId], note: 'Deck claims 10K GitHub stars; the founder’s actual GitHub signal shows the top repo at 200 stars.' },
-  { claim_text: 'We have 12 enterprise customers live on the platform.', category: 'traction', trust: 0.1, label: 'contradicted', evidence: [slideId(4), slideId(7)], note: '"12 enterprise customers" on Traction contradicts "3 design partners" cited on the Business Model slide.' },
-  { claim_text: 'We are in late-stage talks with two Fortune 500s ahead of a broader rollout.', category: 'traction', trust: 0.3, label: 'unverifiable', evidence: [slideId(8)], note: null },
-  { claim_text: 'Blended average contract value is roughly $2,300/month across paying customers.', category: 'revenue', trust: 0.45, label: 'plausible', evidence: [slideId(7)], note: null },
+const C_CONTRADICTIONS = (slideId: (n: number) => string, ghId: string, seed = 0) => [
+  { claim_text: 'We are at $40K MRR today.', category: 'revenue', trust: jittered(0.05, seed, 11, 0.03), label: 'contradicted', evidence: [slideId(4), slideId(7)], note: '$40K MRR implies ~$480K ARR run-rate, but the Business Model slide states the company is tracking toward only $180K ARR this year.' },
+  { claim_text: 'Our open-source SDK has crossed 10K GitHub stars.', category: 'traction', trust: jittered(0.03, seed, 12, 0.02), label: 'contradicted', evidence: [slideId(4), ghId], note: 'Deck claims 10K GitHub stars; the founder’s actual GitHub signal shows the top repo at 200 stars.' },
+  { claim_text: 'We have 12 enterprise customers live on the platform.', category: 'traction', trust: jittered(0.1, seed, 13, 0.04), label: 'contradicted', evidence: [slideId(4), slideId(7)], note: '"12 enterprise customers" on Traction contradicts "3 design partners" cited on the Business Model slide.' },
+  { claim_text: 'We are in late-stage talks with two Fortune 500s ahead of a broader rollout.', category: 'traction', trust: jittered(0.3, seed, 14, 0.08), label: 'unverifiable', evidence: [slideId(8)], note: null },
+  { claim_text: 'Blended average contract value is roughly $2,300/month across paying customers.', category: 'revenue', trust: jittered(0.45, seed, 15, 0.08), label: 'plausible', evidence: [slideId(7)], note: null },
 ];
+
+// Deterministic per-founder jitter so demo trust scores vary company-to-company instead of
+// collapsing to one of two fixed values — seeded on the founder slug, so re-running the seed
+// script is still reproducible.
+function seedFromSlug(slug: string): number {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = (h * 31 + slug.charCodeAt(i)) >>> 0;
+  return h;
+}
+
+function jittered(base: number, seed: number, salt: number, spread = 0.12): number {
+  const x = Math.sin(seed + salt) * 10000;
+  const frac = x - Math.floor(x); // deterministic pseudo-random in [0,1)
+  const delta = (frac * 2 - 1) * spread;
+  return Math.max(0.03, Math.min(0.97, Number((base + delta).toFixed(2))));
+}
+
+function labelFor(trust: number): string {
+  if (trust >= 0.75) return 'verified';
+  if (trust >= 0.45) return 'plausible';
+  return 'unverifiable';
+}
 
 const GENERIC_CLAIMS = (f: Founder, slideId: (n: number) => string) => {
   const t = f.deck.find((d) => d.title === 'Traction');
   const team = f.deck.find((d) => d.title === 'Team');
   const market = f.deck.find((d) => d.title === 'Market');
-  // Strong-footprint founders (public GitHub) get a corroborated -> verified traction claim.
+  // Strong-footprint founders (public GitHub) get a corroborated -> verified traction claim,
+  // jittered per-founder so two GitHub-backed companies don't show byte-identical numbers.
+  const seed = seedFromSlug(f.slug);
   const tractionVerified = Boolean(f.github_profile);
+  const tractionTrust = jittered(tractionVerified ? 0.82 : 0.62, seed, 1);
+  const teamTrust = jittered(f.github_profile ? 0.85 : 0.55, seed, 2);
+  const marketTrust = jittered(0.4, seed, 3, 0.15);
+  const productTrust = jittered(0.6, seed, 4, 0.15);
   return [
-    t && { claim_text: `${f.company.name} has active pilot/customer traction as described on the Traction slide.`, category: 'traction', trust: tractionVerified ? 0.82 : 0.62, label: tractionVerified ? 'verified' : 'plausible', evidence: tractionVerified ? [slideId(4), slideId(5)] : [slideId(4)], note: null },
-    team && { claim_text: `Founder brings direct domain background relevant to ${f.company.sector}.`, category: 'team', trust: f.github_profile ? 0.85 : 0.55, label: f.github_profile ? 'verified' : 'plausible', evidence: [slideId(5)], note: null },
-    market && { claim_text: `Addressable market sized in the Market slide.`, category: 'market', trust: 0.4, label: 'unverifiable', evidence: [slideId(3)], note: null },
-    { claim_text: `Product is deployable without heavy integration (per Solution slide).`, category: 'product', trust: 0.6, label: 'plausible', evidence: [slideId(2)], note: null },
+    t && { claim_text: `${f.company.name} has active pilot/customer traction as described on the Traction slide.`, category: 'traction', trust: tractionTrust, label: labelFor(tractionTrust), evidence: tractionVerified ? [slideId(4), slideId(5)] : [slideId(4)], note: null },
+    team && { claim_text: `Founder brings direct domain background relevant to ${f.company.sector}.`, category: 'team', trust: teamTrust, label: labelFor(teamTrust), evidence: [slideId(5)], note: null },
+    market && { claim_text: `Addressable market sized in the Market slide.`, category: 'market', trust: marketTrust, label: labelFor(marketTrust), evidence: [slideId(3)], note: null },
+    { claim_text: `Product is deployable without heavy integration (per Solution slide).`, category: 'product', trust: productTrust, label: labelFor(productTrust), evidence: [slideId(2)], note: null },
   ].filter(Boolean) as { claim_text: string; category: string; trust: number; label: string; evidence: string[]; note: string | null }[];
 };
 
@@ -207,7 +236,7 @@ function seedOne(p: Plan, thesisSectors: string[]) {
   // claims
   const cInsert = db.prepare('INSERT INTO claims (id, opportunity_id, claim_text, category, trust_score, trust_label, evidence_signal_ids_json, contradiction_note) VALUES (?,?,?,?,?,?,?,?)');
   const claims = f.archetype === 'C'
-    ? [...C_CONTRADICTIONS((n) => slideIds[n], ghId), ...GENERIC_CLAIMS(f, (n) => slideIds[n]).slice(0, 2)]
+    ? [...C_CONTRADICTIONS((n) => slideIds[n], ghId, seedFromSlug(f.slug)), ...GENERIC_CLAIMS(f, (n) => slideIds[n]).slice(0, 2)]
     : GENERIC_CLAIMS(f, (n) => slideIds[n]);
   for (const c of claims) cInsert.run(randomUUID(), oppId, c.claim_text, c.category, c.trust, c.label, JSON.stringify(c.evidence), c.note);
 
@@ -234,7 +263,144 @@ function seedOne(p: Plan, thesisSectors: string[]) {
   }
 }
 
-function main() {
+// Genuinely "discovered, not yet contacted" builders — a person + real-shaped GitHub signals
+// + a persistent Founder Score, but deliberately NO company/opportunity row. This is what
+// distinguishes a Sourcing-tab builder from a Pipeline deal: only /api/outreach/simulate (or a
+// real inbound application) should ever turn one into the other. A real `/api/scan` produces
+// exactly this shape from live GitHub/HN/arXiv data; seeding it directly here just avoids
+// paying for scan-time LLM calls to populate the demo.
+interface DiscoveredBuilderPlan {
+  slug: string;
+  founderScore: number;
+  confidence: number;
+  daysAgo: number;
+  hn?: { title: string; points: number; num_comments: number; url: string };
+  arxiv?: { title: string; abstract: string; authors: string[] };
+}
+
+const DISCOVERED_BUILDERS: DiscoveredBuilderPlan[] = [
+  {
+    slug: 'a-cyber-detect',
+    founderScore: 78,
+    confidence: 0.75,
+    daysAgo: 2,
+    hn: {
+      title: 'Show HN: We open-sourced our Kubernetes runtime detection rules',
+      points: 340,
+      num_comments: 88,
+      url: 'https://github.com/nosei-sec/cloud-detection-rules',
+    },
+  },
+  {
+    slug: 'a-robotics-nav',
+    founderScore: 82,
+    confidence: 0.8,
+    daysAgo: 5,
+    arxiv: {
+      title: 'Robust LiDAR-Inertial SLAM for GPS-Denied Indoor Warehouse Environments',
+      abstract:
+        'We present a real-time LiDAR-inertial SLAM pipeline optimized for dynamic, GPS-denied warehouse settings, addressing drift under heavy occlusion from moving forklifts and personnel. Evaluated on 40+ hours of production warehouse robot data, our method reduces localization drift by 3.2x over prior open-source baselines.',
+      authors: ['Elena Kowalski', 'Marcus Tan'],
+    },
+  },
+  {
+    slug: 'c-devtools-analytics',
+    founderScore: 64,
+    confidence: 0.6,
+    daysAgo: 1,
+    hn: {
+      title: 'Show HN: Loupe – find slow SQL before it hits production',
+      points: 156,
+      num_comments: 47,
+      url: 'https://github.com/dkwon/loupe',
+    },
+  },
+  { slug: 'd-intl-geo-mismatch', founderScore: 45, confidence: 0.55, daysAgo: 8 },
+];
+
+function seedDiscoveredBuilder(p: DiscoveredBuilderPlan) {
+  const f = load(p.slug);
+  const personId = randomUUID();
+  const observedAt = iso(nowMs - p.daysAgo * 24 * HOUR);
+
+  const handles: Record<string, string> = {};
+  for (const [k, v] of Object.entries(f.handles || {})) if (v) handles[k] = String(v).toLowerCase();
+
+  db.prepare('INSERT INTO people (id, canonical_name, handles_json, bio, location, created_at) VALUES (?,?,?,?,?,?)')
+    .run(personId, f.name, JSON.stringify(handles), f.bio, f.location, observedAt);
+
+  const sig = db.prepare(
+    'INSERT INTO signals (id, person_id, company_id, source, source_ref, signal_type, content, observed_at, ingested_at, dedup_key) VALUES (?,?,NULL,?,?,?,?,?,?,?)'
+  );
+  if (f.github_profile) {
+    const gh = f.github_profile;
+    const profileId = randomUUID();
+    sig.run(
+      profileId,
+      personId,
+      'github',
+      `https://github.com/${gh.login}`,
+      'profile',
+      JSON.stringify({ bio: gh.bio, location: f.location, followers: gh.followers }),
+      observedAt,
+      observedAt,
+      profileId
+    );
+    const repoId = randomUUID();
+    sig.run(
+      repoId,
+      personId,
+      'github',
+      `https://github.com/${gh.login}/${gh.top_repo.name}`,
+      'repo',
+      JSON.stringify({ name: `${gh.login}/${gh.top_repo.name}`, stars: gh.top_repo.stars, description: gh.top_repo.description, readme_excerpt: null }),
+      observedAt,
+      observedAt,
+      repoId
+    );
+  }
+
+  if (p.hn) {
+    const hnId = randomUUID();
+    sig.run(
+      hnId,
+      personId,
+      'hackernews',
+      p.hn.url,
+      'hn_post',
+      JSON.stringify({ title: p.hn.title, points: p.hn.points, num_comments: p.hn.num_comments, url: p.hn.url, author: f.handles?.github ?? f.name }),
+      observedAt,
+      observedAt,
+      hnId
+    );
+  }
+  if (p.arxiv) {
+    const arxivId = randomUUID();
+    sig.run(
+      arxivId,
+      personId,
+      'arxiv',
+      `https://arxiv.org/abs/${p.slug}.demo`,
+      'paper',
+      JSON.stringify({ title: p.arxiv.title, abstract: p.arxiv.abstract, authors: p.arxiv.authors }),
+      observedAt,
+      observedAt,
+      arxivId
+    );
+  }
+
+  db.prepare('INSERT INTO founder_scores (id, person_id, score, confidence, rationale, evidence_signal_ids_json, computed_at) VALUES (?,?,?,?,?,?,?)').run(
+    randomUUID(),
+    personId,
+    p.founderScore,
+    p.confidence,
+    `Sourced from a public-signal scan (GitHub). Track-record channel${f.github_profile ? '' : ' unavailable'}: ${f.github_profile ? `${f.github_profile.public_repos} public repos, ${f.github_profile.followers} followers, top repo ${f.github_profile.top_repo.stars} stars.` : 'no public repos found.'}`,
+    '[]',
+    observedAt
+  );
+}
+
+async function main() {
   db.pragma('foreign_keys = OFF');
   for (const t of ['axis_scores', 'founder_scores', 'claims', 'memos', 'outreach', 'signals', 'reasoning_log', 'opportunities', 'companies', 'people', 'theses']) {
     db.prepare('DELETE FROM ' + t).run();
@@ -246,9 +412,32 @@ function main() {
     .run(randomUUID(), 'Frontier Seed Fund', JSON.stringify(['AI infra', 'devtools', 'healthtech', 'fintech infra', 'climate']), JSON.stringify(['pre-seed', 'seed']), JSON.stringify(['US']), '$100K', '8%', 'balanced');
 
   for (const p of PLANS) seedOne(p, thesisSectors);
+  for (const b of DISCOVERED_BUILDERS) seedDiscoveredBuilder(b);
+
+  // Real /api/scan calls computeFounderScore -> maybeDraftOutreach for every touched person;
+  // this seed script inserts founder_scores directly instead (no LLM calls needed to populate
+  // most of the dashboard), which bypasses that outreach step. Backfill it here — but only for
+  // genuine "discovered, not yet in the pipeline" people (no opportunity row), matching exactly
+  // who recentOutboundPeople() surfaces in the Sourcing tab. Anyone with an opportunity is
+  // already a deal, not an uncontacted builder, so they're correctly excluded.
+  const discoveredPersonIds = db
+    .prepare(
+      `SELECT p.id FROM people p
+        WHERE EXISTS (SELECT 1 FROM founder_scores fs WHERE fs.person_id = p.id)
+          AND NOT EXISTS (SELECT 1 FROM opportunities o WHERE o.person_id = p.id)`
+    )
+    .all() as { id: string }[];
+  let outreachDrafted = 0;
+  for (const { id: person_id } of discoveredPersonIds) {
+    try {
+      if (await maybeDraftOutreach(person_id)) outreachDrafted++;
+    } catch (e) {
+      console.warn(`  ⚠ outreach backfill failed for ${person_id}: ${(e as Error).message ?? e}`);
+    }
+  }
 
   const n = (t: string) => (db.prepare('SELECT COUNT(*) c FROM ' + t).get() as { c: number }).c;
-  console.log(`Seeded demo: ${n('opportunities')} opportunities, ${n('signals')} signals, ${n('axis_scores')} axis rows, ${n('claims')} claims, ${n('memos')} memos, ${n('reasoning_log')} trace rows.`);
+  console.log(`Seeded demo: ${n('opportunities')} opportunities, ${n('signals')} signals, ${n('axis_scores')} axis rows, ${n('claims')} claims, ${n('memos')} memos, ${n('reasoning_log')} trace rows, ${outreachDrafted} outreach drafts backfilled.`);
 }
 
 main();

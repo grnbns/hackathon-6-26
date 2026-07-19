@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { OppDetail, ClaimRow } from '@/lib/ui-queries';
 import {
@@ -12,6 +13,7 @@ import {
   TrustLabel,
   TrustBar,
 } from '@/components/ui';
+import { renderSignalContent, stripEvidenceTag } from '@/lib/signalFormat';
 
 type Signal = { id: string; source: string; source_ref: string; signal_type: string; content: string };
 type Axis = { axis: string; rating: string; trend: string | null; rationale: string | null };
@@ -44,18 +46,24 @@ export function OpportunityTabs({
   const flags = claims.filter((c) => c.trust_label === 'contradicted').length;
 
   return (
-    <div className="mt-3">
+    <div className="mt-4 pb-16">
       {/* header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex flex-wrap items-start justify-between gap-8">
         <div className="min-w-0">
           <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl font-semibold tracking-tight">{opp.company_name}</h1>
+            <h1 className="display-serif mt-3 text-5xl font-medium leading-none tracking-tight text-ink">{opp.company_name}</h1>
             <TrackBadge track={opp.track} />
             <StatusPill status={opp.status} decision={opp.decision} />
           </div>
           <p className="mt-1.5 max-w-2xl text-[13px] leading-relaxed text-muted">{opp.one_liner ?? 'No one-liner provided.'}</p>
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-faint">
-            <span>{opp.person_name}</span>
+            {opp.person_id ? (
+              <Link href={`/investor/sourcing/${opp.person_id}`} className="hover:text-accent hover:underline">
+                {opp.person_name}
+              </Link>
+            ) : (
+              <span>{opp.person_name}</span>
+            )}
             {coldStart && <ColdStartBadge />}
             <span>·</span>
             <span>{opp.sector ?? '—'}</span>
@@ -65,7 +73,7 @@ export function OpportunityTabs({
             <span>{opp.stage ?? '—'}</span>
           </div>
         </div>
-        <div className="panel px-4 py-3 text-right">
+        <div className="ink-card rounded-[22px] px-6 py-5 text-right">
           <div className="eyebrow">Decision clock</div>
           <div className="mt-1">
             <DecisionClock firstSignalAt={opp.first_signal_at} decidedAt={opp.decided_at} size="lg" />
@@ -74,13 +82,13 @@ export function OpportunityTabs({
       </div>
 
       {/* tabs */}
-      <div className="mt-6 flex items-center gap-1 border-b border-border">
+      <div className="mt-10 flex items-center gap-1 border-b border-border">
         {TABS.map((t) => (
           <button
             key={t}
             onClick={() => setTab(t)}
             className={`relative px-4 py-2.5 text-[12px] transition-colors ${
-              tab === t ? 'text-[#e6edf3]' : 'text-faint hover:text-muted'
+              tab === t ? 'text-ink' : 'text-faint hover:text-ink'
             }`}
           >
             {t}
@@ -104,11 +112,56 @@ export function OpportunityTabs({
 // Overview
 // ---------------------------------------------------------------------------
 
+// Axis rationales embed labeled sections (e.g. "Traits:\n- ...") after a plain-text summary —
+// split them apart so the UI can render structured groups instead of one dense paragraph.
+const SECTION_LABELS = ['Traits', 'Competitors', 'SWOT', 'Evidence', 'Pivot thesis'];
+
+function parseAxisSections(rationale: string | null): { summary: string; sections: { label: string; items: string[] }[] } {
+  if (!rationale) return { summary: '', sections: [] };
+  const pattern = new RegExp(`\\n\\n(?=(?:${SECTION_LABELS.join('|')}):)`);
+  const blocks = rationale.split(pattern);
+  const summary = stripEvidenceTag(blocks[0] ?? '');
+  const sections = blocks.slice(1).map((b) => {
+    const lines = b.split('\n');
+    const head = lines[0];
+    const inlineMatch = head.match(/^([^:]+):\s*(.+)$/);
+    if (inlineMatch && lines.length === 1) {
+      return { label: inlineMatch[1], items: [stripEvidenceTag(inlineMatch[2])] };
+    }
+    const label = head.replace(/:$/, '');
+    return { label, items: lines.slice(1).filter(Boolean).map((l) => stripEvidenceTag(l.replace(/^-\s*/, ''))) };
+  });
+  return { summary, sections };
+}
+
+function AxisSections({ sections }: { sections: { label: string; items: string[] }[] }) {
+  if (sections.length === 0) return null;
+  return (
+    <div className="panel mt-2 space-y-2.5 p-4">
+      {sections.map((s) => (
+        <div key={s.label}>
+          <div className="eyebrow">{s.label}</div>
+          <ul className="mt-1 space-y-1">
+            {s.items.map((item, i) => (
+              <li key={i} className="text-[11px] leading-relaxed text-muted">
+                {s.label === 'Pivot thesis' ? item : `· ${item}`}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Overview({ opp, axes, founderHistory }: { opp: OppDetail; axes: Axis[]; founderHistory: FounderPt[] }) {
   const byAxis = (a: string) => axes.find((x) => x.axis === a);
   const founder = byAxis('founder');
   const market = byAxis('market');
   const idea = byAxis('idea_vs_market');
+  const founderParsed = parseAxisSections(founder?.rationale ?? null);
+  const marketParsed = parseAxisSections(market?.rationale ?? null);
+  const ideaParsed = parseAxisSections(idea?.rationale ?? null);
 
   if (axes.length === 0) {
     return (
@@ -122,14 +175,46 @@ function Overview({ opp, axes, founderHistory }: { opp: OppDetail; axes: Axis[];
   return (
     <div className="space-y-5">
       <div>
-        <div className="mb-2 flex items-center justify-between">
-          <span className="eyebrow">Three axes · independent, never averaged</span>
-          <span className="text-[10px] text-faint">the disagreement is the signal</span>
-        </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-          {founder && <Gauge kind="number" label="Founder" value={founder.rating} trend={founder.trend} rationale={founder.rationale} />}
-          {market && <Gauge kind="market" label="Market" value={market.rating} trend={market.trend} rationale={market.rationale} />}
-          {idea && <Gauge kind="number" label="Idea vs Market" value={idea.rating} trend={idea.trend} rationale={idea.rationale} />}
+          {founder && (
+            <div>
+              <Gauge
+                kind="number"
+                label="Team"
+                value={founder.rating}
+                trend={founder.trend}
+                rationale={founderParsed.summary}
+                hint="Team axis (not the same as Founder Score) — this deal's own 0-100 rating of the founder's track record and personal traits, informed by but independent from the persistent Founder Score shown below — independent of Market and Idea too"
+              />
+              <AxisSections sections={founderParsed.sections} />
+            </div>
+          )}
+          {market && (
+            <div>
+              <Gauge
+                kind="market"
+                label="Market"
+                value={market.rating}
+                trend={market.trend}
+                rationale={marketParsed.summary}
+                hint="Bull/neutral/bear read on the competitive market this company sits in — independent of Founder and Idea"
+              />
+              <AxisSections sections={marketParsed.sections} />
+            </div>
+          )}
+          {idea && (
+            <div>
+              <Gauge
+                kind="number"
+                label="Idea vs Market"
+                value={idea.rating}
+                trend={idea.trend}
+                rationale={ideaParsed.summary}
+                hint="0-100 rating of how well this specific idea fits the market opportunity, evidence-tagged where possible — independent of Founder and Market"
+              />
+              <AxisSections sections={ideaParsed.sections} />
+            </div>
+          )}
         </div>
       </div>
 
@@ -143,7 +228,7 @@ function Overview({ opp, axes, founderHistory }: { opp: OppDetail; axes: Axis[];
             <Sparkline points={founderHistory} />
           </div>
           <p className="mt-3 border-t border-border pt-3 text-[11px] leading-relaxed text-muted">
-            {founderHistory[founderHistory.length - 1].rationale}
+            {stripEvidenceTag(founderHistory[founderHistory.length - 1].rationale ?? '')}
           </p>
         </div>
       )}
@@ -157,6 +242,15 @@ function Overview({ opp, axes, founderHistory }: { opp: OppDetail; axes: Axis[];
 
 function Claims({ claims, signals }: { claims: ClaimRow[]; signals: Record<string, Signal> }) {
   const [open, setOpen] = useState<string | null>(null);
+  const [expandedEvidence, setExpandedEvidence] = useState<Set<string>>(new Set());
+  function toggleEvidence(key: string) {
+    setExpandedEvidence((prev) => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      return next;
+    });
+  }
   if (claims.length === 0) {
     return <div className="panel px-6 py-16 text-center text-[13px] text-muted">No claims extracted yet.</div>;
   }
@@ -175,7 +269,7 @@ function Claims({ claims, signals }: { claims: ClaimRow[]; signals: Record<strin
           <div key={c.id} className={`border-b border-border/60 last:border-0 ${contradicted ? 'bg-neg/[0.04]' : ''}`}>
             <button onClick={() => setOpen(isOpen ? null : c.id)} className="row-hover flex w-full items-center gap-4 px-5 py-3 text-left">
               <span className="eyebrow w-16 shrink-0">{c.category}</span>
-              <span className="flex-1 text-[13px] text-[#e6edf3]">{c.claim_text}</span>
+              <span className="flex-1 text-[13px] font-medium text-ink">{c.claim_text}</span>
               <TrustBar score={c.trust_score} />
               <div className="w-28 shrink-0 text-right">
                 <TrustLabel label={c.trust_label} />
@@ -193,6 +287,11 @@ function Claims({ claims, signals }: { claims: ClaimRow[]; signals: Record<strin
                 <div className="eyebrow">Evidence · {ids.length} signal{ids.length !== 1 ? 's' : ''} cited</div>
                 {ids.map((sid) => {
                   const s = signals[sid];
+                  const evKey = `${c.id}:${sid}`;
+                  const readable = s ? renderSignalContent(s.source, s.signal_type, s.content) : '';
+                  const overflow = Boolean(s && readable.length > 300);
+                  const expanded = expandedEvidence.has(evKey);
+                  const text = s ? (!overflow || expanded ? readable : readable.slice(0, 300) + '…') : `signal ${sid} (not found)`;
                   return (
                     <div key={sid} className="rounded-md border border-border bg-panel-2 px-3 py-2">
                       <div className="flex items-center justify-between">
@@ -203,9 +302,19 @@ function Claims({ claims, signals }: { claims: ClaimRow[]; signals: Record<strin
                           </span>
                         )}
                       </div>
-                      <p className="mt-1 text-[11px] leading-relaxed text-muted">
-                        {s ? (s.content.length > 300 ? s.content.slice(0, 300) + '…' : s.content) : `signal ${sid} (not found)`}
-                      </p>
+                      <p className="mt-1 whitespace-pre-wrap text-[11px] leading-relaxed text-muted">{text}</p>
+                      {overflow && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            toggleEvidence(evKey);
+                          }}
+                          className="mt-1 text-[10px] font-medium text-accent hover:underline"
+                        >
+                          {expanded ? 'Show less' : 'Show more'}
+                        </button>
+                      )}
                     </div>
                   );
                 })}
@@ -329,7 +438,51 @@ const STEP_TONE: Record<string, string> = {
   claims: 'text-caution',
   validator: 'text-neg',
   memo: 'text-pos',
+  outreach: 'text-accent',
 };
+
+const AXIS_LABEL: Record<string, string> = {
+  'axis:founder': 'Team',
+  'axis:market': 'Market',
+  'axis:idea_vs_market': 'Idea vs Market',
+};
+
+// Every LLM call's raw JSON response is comprehensible to a developer but not to an investor
+// browsing the trace — translate it into one plain-language sentence per step, without a
+// second LLM call (deterministic, per-step formatting keyed on the known response shape).
+function summarizeTraceStep(step: string, response: string): string {
+  let r: Record<string, unknown> = {};
+  try {
+    r = JSON.parse(response);
+  } catch {
+    return 'Model call completed (response was not structured JSON).';
+  }
+  if (step === 'screen') {
+    return `Screened against the active thesis — ${r.pass ? 'passed' : 'rejected'}${r.reason ? `: ${r.reason}` : ''}`;
+  }
+  if (step === 'founder_score') {
+    return `Computed the persistent Founder Score: ${r.score}/100 (confidence ${r.confidence})${r.winning_channel ? `, via ${r.winning_channel}` : ''}`;
+  }
+  if (step in AXIS_LABEL) {
+    return `Scored the ${AXIS_LABEL[step]} axis — rated ${r.rating}${r.trend ? `, trend ${r.trend}` : ''}`;
+  }
+  if (step === 'claims') {
+    return `Extracted ${r.extracted ?? '?'} factual claims from the deck and application signals`;
+  }
+  if (step === 'validator') {
+    return `Ran a validation pass — ${r.corrections ?? 0} correction(s)${r.note ? `: ${r.note}` : ''}`;
+  }
+  if (step === 'memo') {
+    return `Generated the investment memo — system recommendation: ${r.recommendation ?? '?'}`;
+  }
+  if (step === 'outreach') {
+    return `Drafted a personalized outreach email${r.cited_signal_id ? ` citing signal ${r.cited_signal_id}` : ''}`;
+  }
+  if (step === 'builder_summary') {
+    return 'Synthesized a summary of this builder from their public signals';
+  }
+  return `Model call for step "${step}" completed`;
+}
 
 function TraceView({ trace }: { trace: Trace }) {
   const [open, setOpen] = useState<number | null>(trace.length ? 0 : null);
@@ -350,21 +503,29 @@ function TraceView({ trace }: { trace: Trace }) {
             <div key={i} className="relative">
               <span className={`absolute -left-5 top-3 h-2.5 w-2.5 rounded-full border-2 border-bg ${STEP_TONE[t.step]?.replace('text-', 'bg-') ?? 'bg-muted'}`} />
               <div className="panel overflow-hidden">
-                <button onClick={() => setOpen(isOpen ? null : i)} className="row-hover flex w-full items-center gap-3 px-4 py-2.5 text-left">
-                  <span className={`text-[12px] font-medium ${STEP_TONE[t.step] ?? 'text-muted'}`}>{t.step}</span>
-                  <span className="num text-[10px] text-faint">{t.model}</span>
-                  <span className="ml-auto num text-[10px] text-faint">{new Date(t.created_at).toLocaleTimeString()}</span>
-                  <span className={`text-faint transition-transform ${isOpen ? 'rotate-90' : ''}`}>›</span>
+                <button onClick={() => setOpen(isOpen ? null : i)} className="row-hover flex w-full items-start gap-3 px-4 py-2.5 text-left">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-3">
+                      <span className={`text-[12px] font-medium ${STEP_TONE[t.step] ?? 'text-muted'}`}>{t.step}</span>
+                      <span className="num text-[10px] text-faint">{t.model}</span>
+                      <span className="ml-auto num text-[10px] text-faint">{new Date(t.created_at).toLocaleTimeString()}</span>
+                      <span className={`text-faint transition-transform ${isOpen ? 'rotate-90' : ''}`}>›</span>
+                    </div>
+                    <p className="mt-1 text-[12px] leading-relaxed text-muted">{summarizeTraceStep(t.step, t.response)}</p>
+                  </div>
                 </button>
                 {isOpen && (
-                  <div className="grid gap-3 border-t border-border px-4 py-3 md:grid-cols-2">
-                    <div>
-                      <div className="eyebrow mb-1">prompt</div>
-                      <pre className="num max-h-52 overflow-auto whitespace-pre-wrap rounded-md bg-panel-2 p-3 text-[11px] leading-relaxed text-muted">{t.prompt}</pre>
-                    </div>
-                    <div>
-                      <div className="eyebrow mb-1">response</div>
-                      <pre className="num max-h-52 overflow-auto whitespace-pre-wrap rounded-md bg-panel-2 p-3 text-[11px] leading-relaxed text-muted">{t.response}</pre>
+                  <div className="border-t border-border px-4 py-3">
+                    <div className="mb-2 eyebrow">Raw prompt &amp; response — for debugging, not for reading</div>
+                    <div className="grid gap-3 md:grid-cols-2">
+                      <div>
+                        <div className="eyebrow mb-1">prompt</div>
+                        <pre className="num max-h-52 overflow-auto whitespace-pre-wrap rounded-md bg-panel-2 p-3 text-[11px] leading-relaxed text-muted">{t.prompt}</pre>
+                      </div>
+                      <div>
+                        <div className="eyebrow mb-1">response</div>
+                        <pre className="num max-h-52 overflow-auto whitespace-pre-wrap rounded-md bg-panel-2 p-3 text-[11px] leading-relaxed text-muted">{t.response}</pre>
+                      </div>
                     </div>
                   </div>
                 )}

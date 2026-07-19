@@ -27,6 +27,26 @@ function peopleCount(db: ReturnType<typeof getDb>): number {
   return (db.prepare('SELECT COUNT(*) as n FROM people').get() as { n: number }).n;
 }
 
+// Per-source time budget — one slow/rate-limited source (e.g. GitHub) must not block the
+// other two or leave the whole scan hanging with no feedback.
+const SOURCE_TIMEOUT_MS = 20_000;
+
+function withTimeout<T>(promise: Promise<T>, ms: number, label: string): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`${label} timed out after ${ms / 1000}s`)), ms);
+    promise.then(
+      (v) => {
+        clearTimeout(timer);
+        resolve(v);
+      },
+      (e) => {
+        clearTimeout(timer);
+        reject(e);
+      }
+    );
+  });
+}
+
 /** Resolves a person candidate but refuses to create new people once the
  * per-scan cap is spent, leaving the signal unattributed instead. */
 async function resolveCapped(
@@ -55,7 +75,9 @@ export async function POST() {
   const db = getDb();
   const budget = { remaining: MAX_NEW_PEOPLE_PER_SCAN };
 
-  const fetched = await Promise.allSettled(SOURCES.map((s) => s.module.fetchSignals()));
+  const fetched = await Promise.allSettled(
+    SOURCES.map((s) => withTimeout(s.module.fetchSignals(), SOURCE_TIMEOUT_MS, s.name))
+  );
 
   const errors: string[] = [];
   const fetchCounts: Record<string, number> = {};
@@ -113,16 +135,25 @@ export async function POST() {
   }
 
   // §5.1/§5.7: recompute the persistent Founder Score for people touched this cycle, then
-  // draft outreach (§5.7) for anyone freshly crossing the >=70 threshold.
+  // draft outreach (§5.7) for anyone freshly crossing the >=70 threshold. Run these in
+  // parallel (each person is independent) so one slow/retrying LLM call doesn't serialize
+  // the whole scan behind it.
+  const scoreResults = await Promise.allSettled(
+    Array.from(touchedPeople)
+      .slice(0, MAX_SCORED_PER_SCAN)
+      .map(async (personId) => {
+        await computeFounderScore(personId);
+        return maybeDraftOutreach(personId);
+      })
+  );
   let outreachDrafted = 0;
-  for (const personId of Array.from(touchedPeople).slice(0, MAX_SCORED_PER_SCAN)) {
-    try {
-      await computeFounderScore(personId);
-      if (await maybeDraftOutreach(personId)) outreachDrafted++;
-    } catch (e) {
-      errors.push(`founder score ${personId}: ${String((e as Error).message ?? e)}`);
+  scoreResults.forEach((r) => {
+    if (r.status === 'fulfilled') {
+      if (r.value) outreachDrafted++;
+    } else {
+      errors.push(`founder score: ${String((r.reason as Error)?.message ?? r.reason)}`);
     }
-  }
+  });
 
   return NextResponse.json({
     fetched: fetchCounts,

@@ -1,7 +1,29 @@
+'use client';
 // Shared presentational primitives for the VC Brain experience layer (T8, §6).
-// All pure/server-safe (no client hooks) so they render in server components.
 import Link from 'next/link';
+import { useState } from 'react';
 import type { ReactNode } from 'react';
+
+// ---------------------------------------------------------------------------
+// Hover hint — native title tooltip, no client JS required
+// ---------------------------------------------------------------------------
+
+export function Hint({ text, children, className = '' }: { text: string; children: ReactNode; className?: string }) {
+  return (
+    <span title={text} className={`cursor-help ${className}`}>
+      {children}
+    </span>
+  );
+}
+
+// Dotted-underline variant for labels that should visibly hint "hover me" (column headers, abbreviations)
+export function HintLabel({ text, children, className = '' }: { text: string; children: ReactNode; className?: string }) {
+  return (
+    <span title={text} className={`cursor-help underline decoration-dotted decoration-faint/60 underline-offset-2 ${className}`}>
+      {children}
+    </span>
+  );
+}
 
 // ---------------------------------------------------------------------------
 // Trend arrow
@@ -43,8 +65,7 @@ export function AxisChip({
   const isNum = kind === 'number';
   const tone = isNum ? scoreTone(Number(rating)) : MARKET_TONE[rating] ?? 'text-muted';
   return (
-    <div className="flex items-center gap-1.5" title={`${label}: ${rating} (${trend ?? 'stable'})`}>
-      <span className="eyebrow !text-[9px] w-3 text-faint">{label[0]}</span>
+    <div className="flex items-center gap-1" title={`${label}: ${rating} (${trend ?? 'stable'})`}>
       <span className={`num text-[13px] font-semibold ${tone}`}>{isNum ? rating : rating.toUpperCase().slice(0, 4)}</span>
       <TrendArrow trend={trend} className="text-[8px]" />
     </div>
@@ -78,13 +99,25 @@ const STATUS_LABEL: Record<string, string> = {
   decided: 'Decided',
 };
 
+const STATUS_DESCRIPTION: Record<string, string> = {
+  new: 'New — just landed, not yet screened against the active thesis.',
+  screened_out: 'Screened out — thesis screen rejected this opportunity; no further scoring runs.',
+  screened_in: 'Screened in — passed the thesis screen, axis scoring not yet run.',
+  scored: 'Scored — Founder/Market/Idea axis scores computed; diligence (claim extraction) not yet run.',
+  diligence: 'Diligence — claims extracted and trust-scored against evidence; memo not yet generated.',
+  memo_ready: 'Memo ready — investment memo generated; awaiting an investor decision.',
+  decided: 'Decided — an investor has recorded an Invest/Pass decision.',
+};
+
 export function StatusPill({ status, decision }: { status: string; decision?: string | null }) {
   if (status === 'decided' && decision) {
     const invest = decision === 'invest';
     return (
-      <span className={`text-[11px] font-semibold ${invest ? 'text-pos' : 'text-neg'}`}>
-        {invest ? 'INVEST' : 'PASS'}
-      </span>
+      <Hint text={STATUS_DESCRIPTION.decided}>
+        <span className={`text-[11px] font-semibold ${invest ? 'text-pos' : 'text-neg'}`}>
+          {invest ? 'INVEST' : 'PASS'}
+        </span>
+      </Hint>
     );
   }
   const tone =
@@ -95,7 +128,11 @@ export function StatusPill({ status, decision }: { status: string; decision?: st
       : status === 'new'
       ? 'text-cold'
       : 'text-muted';
-  return <span className={`text-[11px] ${tone}`}>{STATUS_LABEL[status] ?? status}</span>;
+  return (
+    <Hint text={STATUS_DESCRIPTION[status] ?? status}>
+      <span className={`text-[11px] ${tone}`}>{STATUS_LABEL[status] ?? status}</span>
+    </Hint>
+  );
 }
 
 export function ColdStartBadge() {
@@ -138,7 +175,9 @@ export function TrustBar({ score }: { score: number | null }) {
       <div className="h-1.5 w-16 overflow-hidden rounded-full bg-border">
         <div className={`h-full rounded-full ${tone}`} style={{ width: `${pct}%` }} />
       </div>
-      <span className="num text-[11px] text-muted">{(score ?? 0).toFixed(2)}</span>
+      <HintLabel text="Truth rating — 0 to 1 confidence that this claim is verified by the cited evidence (not how important the claim is)" className="num text-[11px] text-muted">
+        {(score ?? 0).toFixed(2)}
+      </HintLabel>
     </div>
   );
 }
@@ -198,13 +237,16 @@ export function Gauge({
   trend,
   rationale,
   kind,
+  hint,
 }: {
   value: string;
   label: string;
   trend: string | null;
   rationale?: string | null;
   kind: 'number' | 'market';
+  hint?: string;
 }) {
+  const [expanded, setExpanded] = useState(false);
   const isNum = kind === 'number';
   const pct = isNum ? Number(value) / 100 : value === 'bull' ? 0.85 : value === 'neutral' ? 0.5 : 0.2;
   const tone = isNum
@@ -221,16 +263,26 @@ export function Gauge({
   const R = 52;
   const CIRC = Math.PI * R; // half circle
   const dash = CIRC * pct;
+  // "NEUTRAL" at this font size overlaps the arc's sides — abbreviate market labels only.
+  const MARKET_ABBR: Record<string, string> = { bull: 'BULL', neutral: 'NEUT', bear: 'BEAR' };
+  const displayValue = isNum ? value : MARKET_ABBR[value] ?? value.toUpperCase().slice(0, 4);
+  const overflow = Boolean(rationale && rationale.length > 220);
 
   return (
-    <div className="panel flex flex-col p-5">
+    <div className="panel flex flex-col p-5 transition-transform duration-300 hover:-translate-y-1">
       <div className="flex items-center justify-between">
-        <span className="eyebrow">{label}</span>
+        {hint ? (
+          <HintLabel text={hint} className="eyebrow">
+            {label}
+          </HintLabel>
+        ) : (
+          <span className="eyebrow">{label}</span>
+        )}
         <TrendArrow trend={trend} className="text-[10px]" />
       </div>
       <div className="relative mx-auto mt-2 h-[70px] w-[128px]">
         <svg viewBox="0 0 128 70" className="h-full w-full">
-          <path d="M 8 64 A 52 52 0 0 1 120 64" fill="none" stroke="#1c2635" strokeWidth="8" strokeLinecap="round" />
+          <path d="M 8 64 A 52 52 0 0 1 120 64" fill="none" stroke="#dde1eb" strokeWidth="8" strokeLinecap="round" />
           <path
             d="M 8 64 A 52 52 0 0 1 120 64"
             fill="none"
@@ -243,11 +295,24 @@ export function Gauge({
         </svg>
         <div className="absolute inset-x-0 bottom-0 text-center">
           <div className="num text-2xl font-semibold" style={{ color: tone }}>
-            {isNum ? value : value.toUpperCase()}
+            {displayValue}
           </div>
         </div>
       </div>
-      {rationale && <p className="mt-3 text-[11px] leading-relaxed text-muted line-clamp-4">{rationale}</p>}
+      {rationale && (
+        <>
+          <p className={`mt-3 text-[11px] leading-relaxed text-muted ${expanded ? '' : 'line-clamp-4'}`}>{rationale}</p>
+          {overflow && (
+            <button
+              type="button"
+              onClick={() => setExpanded((e) => !e)}
+              className="mt-1 self-start text-[10px] font-medium text-accent hover:underline"
+            >
+              {expanded ? 'Show less' : 'Show more'}
+            </button>
+          )}
+        </>
+      )}
     </div>
   );
 }
@@ -269,12 +334,12 @@ export function Sparkline({ points }: { points: { score: number; confidence: num
     <div className="flex items-center gap-3">
       <svg viewBox={`0 0 ${W} ${H}`} className="h-11 w-[220px] overflow-visible">
         <path d={`${d} L ${W} ${H} L 0 ${H} Z`} fill="url(#spark)" opacity="0.4" />
-        <path d={d} fill="none" stroke="#22d3ee" strokeWidth="1.5" />
-        <circle cx={coords[coords.length - 1][0]} cy={coords[coords.length - 1][1]} r="2.5" fill="#22d3ee" />
+        <path d={d} fill="none" stroke="#7769e8" strokeWidth="1.5" />
+        <circle cx={coords[coords.length - 1][0]} cy={coords[coords.length - 1][1]} r="2.5" fill="#7769e8" />
         <defs>
           <linearGradient id="spark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+            <stop offset="0%" stopColor="#7769e8" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#7769e8" stopOpacity="0" />
           </linearGradient>
         </defs>
       </svg>
@@ -290,7 +355,7 @@ export function Sparkline({ points }: { points: { score: number; confidence: num
 // Layout atoms
 // ---------------------------------------------------------------------------
 
-export function Stat({ label, value, tone = 'text-e6edf3' }: { label: string; value: ReactNode; tone?: string }) {
+export function Stat({ label, value, tone = 'text-ink' }: { label: string; value: ReactNode; tone?: string }) {
   return (
     <div className="panel px-4 py-3">
       <div className="eyebrow">{label}</div>
@@ -304,7 +369,7 @@ export function NavLink({ href, active, children }: { href: string; active: bool
     <Link
       href={href}
       className={`rounded-md px-3 py-1.5 text-[12px] transition-colors ${
-        active ? 'bg-accent/10 text-accent' : 'text-muted hover:text-e6edf3 hover:bg-white/5'
+      active ? 'bg-accent/10 text-accent' : 'text-muted hover:text-ink hover:bg-white/60'
       }`}
     >
       {children}

@@ -26,6 +26,7 @@ export interface PipelineRow {
   founder_confidence: number | null;
   trust_flags: number;
   cold_start: number;
+  on_thesis: number;
 }
 
 const AXIS_SUB = (axis: string, col: string) =>
@@ -78,7 +79,7 @@ export function getPipeline(): PipelineRow[] {
            (SELECT score FROM founder_scores fs WHERE fs.person_id = o.person_id ORDER BY fs.computed_at DESC LIMIT 1) AS founder_score,
            (SELECT confidence FROM founder_scores fs WHERE fs.person_id = o.person_id ORDER BY fs.computed_at DESC LIMIT 1) AS founder_confidence,
            (SELECT COUNT(*) FROM claims cl WHERE cl.opportunity_id = o.id AND cl.trust_label = 'contradicted') AS trust_flags,
-           ${fitExpr} AS cold_fit
+           ${fitExpr} AS on_thesis
       FROM opportunities o
       LEFT JOIN companies c ON o.company_id = c.id
       LEFT JOIN people p ON o.person_id = p.id
@@ -193,13 +194,22 @@ export function getTrace(id: string) {
 }
 
 export function getOutreach() {
-  return getDb()
+  const rows = getDb()
     .prepare(
-      `SELECT ot.id, ot.person_id, ot.draft_md, ot.status, ot.created_at, p.canonical_name AS person_name,
+      `SELECT ot.id, ot.person_id, ot.draft_md, ot.status, ot.created_at, p.canonical_name AS person_name, p.handles_json,
               (SELECT score FROM founder_scores fs WHERE fs.person_id = ot.person_id ORDER BY fs.computed_at DESC LIMIT 1) AS founder_score
          FROM outreach ot LEFT JOIN people p ON ot.person_id = p.id ORDER BY ot.created_at DESC`
     )
-    .all() as { id: string; person_id: string; draft_md: string; status: string; created_at: string; person_name: string | null; founder_score: number | null }[];
+    .all() as { id: string; person_id: string; draft_md: string; status: string; created_at: string; person_name: string | null; founder_score: number | null; handles_json: string | null }[];
+  return rows.map((r) => {
+    let email: string | null = null;
+    try {
+      email = r.handles_json ? JSON.parse(r.handles_json).email ?? null : null;
+    } catch {
+      /* ignore */
+    }
+    return { ...r, email };
+  });
 }
 
 export function sourcingStats() {
@@ -207,13 +217,26 @@ export function sourcingStats() {
   const bySource = db
     .prepare(`SELECT source, COUNT(*) c FROM signals GROUP BY source ORDER BY c DESC`)
     .all() as { source: string; c: number }[];
+  // "Discovered, not yet in the pipeline" — excludes anyone who already has an opportunity
+  // (they're a deal now, not an undiscovered builder), matching recentOutboundPeople() below.
   const outboundPeople = (
-    db.prepare(`SELECT COUNT(DISTINCT person_id) c FROM signals WHERE source IN ('github','hackernews','arxiv') AND person_id IS NOT NULL`).get() as { c: number }
+    db
+      .prepare(
+        `SELECT COUNT(DISTINCT s.person_id) c FROM signals s
+          WHERE s.source IN ('github','hackernews','arxiv') AND s.person_id IS NOT NULL
+            AND NOT EXISTS (SELECT 1 FROM opportunities o WHERE o.person_id = s.person_id)`
+      )
+      .get() as { c: number }
   ).c;
   const totalSignals = (db.prepare('SELECT COUNT(*) c FROM signals').get() as { c: number }).c;
   return { bySource, outboundPeople, totalSignals };
 }
 
+// "Discovered builders" — real people found via public-signal scans who have NOT yet become
+// an opportunity (applied, or been fast-tracked via "Simulate: founder applies"). Someone with
+// an opportunities row is already a deal in the Pipeline, not an undiscovered builder to reach
+// out to — excluding them here is what keeps this list honest (no dummy/portfolio founders
+// leaking into "people we haven't contacted yet").
 export function recentOutboundPeople() {
   return getDb()
     .prepare(
@@ -223,8 +246,23 @@ export function recentOutboundPeople() {
               (SELECT COUNT(*) FROM signals s WHERE s.person_id = p.id) AS signal_count
          FROM people p
         WHERE EXISTS (SELECT 1 FROM signals s WHERE s.person_id = p.id AND s.source IN ('github','hackernews','arxiv'))
+          AND NOT EXISTS (SELECT 1 FROM opportunities o WHERE o.person_id = p.id)
         ORDER BY founder_score DESC NULLS LAST
         LIMIT 12`
     )
     .all() as { id: string; canonical_name: string; location: string | null; handles_json: string; founder_score: number | null; founder_confidence: number | null; signal_count: number }[];
+}
+
+export function getPerson(personId: string) {
+  return getDb().prepare(`SELECT id, canonical_name, handles_json, bio, location, created_at FROM people WHERE id = ?`).get(personId) as
+    | { id: string; canonical_name: string; handles_json: string; bio: string | null; location: string | null; created_at: string }
+    | undefined;
+}
+
+export function getPersonSignals(personId: string) {
+  return getDb()
+    .prepare(
+      `SELECT id, source, source_ref, signal_type, content, observed_at FROM signals WHERE person_id = ? ORDER BY observed_at DESC`
+    )
+    .all(personId) as { id: string; source: string; source_ref: string; signal_type: string; content: string; observed_at: string }[];
 }

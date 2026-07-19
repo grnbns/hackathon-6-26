@@ -15,13 +15,14 @@ function parse(json: string | undefined): string[] {
 export default function ThesisPage() {
   const t = getActiveThesis();
   return (
-    <div className="animate-fade-up mx-auto max-w-3xl">
-      <div className="eyebrow">Fund lens</div>
-      <h1 className="mt-1 text-2xl font-semibold tracking-tight">Investment Thesis</h1>
-      <p className="mt-1.5 text-[12px] text-muted">Everything downstream — screening, scoring, ranking — is filtered through this.</p>
+    <div className="animate-fade-up mx-auto max-w-3xl pb-16">
+      <div className="eyebrow text-accent">Fund lens</div>
+      <h1 className="display-serif mt-3 text-5xl font-medium leading-none text-ink sm:text-6xl">Investment Thesis</h1>
+      <p className="mt-5 max-w-xl text-[14px] leading-7 text-muted">
+        Live filter behind screening, scoring, and ranking on the Startups page — saving re-applies it immediately.
+      </p>
       <ThesisForm
         initial={{
-          name: t?.name ?? 'Frontier Seed Fund',
           sectors: parse(t?.sectors_json),
           stages: parse(t?.stages_json),
           geographies: parse(t?.geographies_json),

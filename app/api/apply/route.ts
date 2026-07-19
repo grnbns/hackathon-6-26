@@ -30,7 +30,18 @@ function splitSlides(md: string): { n: number; title: string; content: string }[
 
 export async function POST(req: NextRequest) {
   const b = (await req.json().catch(() => null)) as
-    | { companyName?: string; deck?: string; founderName?: string; email?: string; url?: string; github?: string }
+    | {
+        companyName?: string;
+        deck?: string;
+        founderName?: string;
+        email?: string;
+        url?: string;
+        github?: string;
+        oneLiner?: string;
+        sector?: string;
+        geography?: string;
+        stage?: string;
+      }
     | null;
   if (!b?.companyName || !b?.deck) {
     return NextResponse.json({ error: 'companyName and deck are required' }, { status: 400 });
@@ -50,7 +61,7 @@ export async function POST(req: NextRequest) {
   db.prepare('INSERT INTO people (id, canonical_name, handles_json, bio, location, created_at) VALUES (?,?,?,?,?,?)')
     .run(personId, b.founderName || 'Applicant', JSON.stringify(handles), null, null, now);
   db.prepare('INSERT INTO companies (id, name, one_liner, sector, geography, stage, url, created_at) VALUES (?,?,?,?,?,?,?,?)')
-    .run(companyId, b.companyName, null, null, null, null, b.url || null, now);
+    .run(companyId, b.companyName, b.oneLiner || null, b.sector || null, b.geography || null, b.stage || null, b.url || null, now);
   db.prepare('INSERT INTO opportunities (id, company_id, person_id, track, status, first_signal_at, created_at) VALUES (?,?,?,?,?,?,?)')
     .run(oppId, companyId, personId, 'inbound', 'new', now, now);
 

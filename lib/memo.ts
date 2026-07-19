@@ -185,22 +185,29 @@ interface MemoLlm {
   };
 }
 
-const MEMO_SYSTEM = `You are a venture analyst writing an investment memo for one opportunity, from axis scores, per-claim trust labels, the persistent Founder Score, and the fund's thesis.
+const MEMO_SYSTEM = `You are a venture analyst writing a detailed, evidence-dense investment memo for one opportunity, from axis scores, per-claim trust labels, the persistent Founder Score, and the fund's thesis. Analysts reading this memo should not need to go back to the raw signals — every section must be specific and load-bearing, not generic boilerplate that could apply to any startup.
+
+SECTION-BY-SECTION REQUIREMENTS:
+- company_snapshot: ONE paragraph covering all four of: the market size (cite a number if the signals give one, otherwise state it's not disclosed), the structural problem being solved, why it's urgent NOW (timing), and how the product concretely solves it. Do not just restate the one-liner.
+- investment_hypotheses: explicit "why we want to invest" bullets. Cover each of these dimensions as its own bullet where evidence supports it (skip a dimension only if there is truly nothing to say, don't pad it): team quality, market wedge, stickiness/retention mechanics, traction signal, defensibility (moat), expansion path. Each bullet must cite its evidence tag.
+- swot: strengths/weaknesses/opportunities/threats, each as SHORT evidence-backed bullets — no vague statements like "strong team" without saying why.
+- problem_and_product: first state the core problem(s) in plain language a non-expert would understand, THEN walk through the product/process step-by-step (how a user or customer actually goes from problem to solved), not just a feature list.
+- traction_and_kpis: explicitly address each of: customer count, ARR/revenue, growth trajectory, unit economics (CAC, sales cycle, churn), usage metrics (e.g. DAU/WAU). For any of these NOT found in the evidence, say so explicitly (e.g. "Churn: not disclosed") rather than omitting it silently — do not invent a number.
 
 HARD RULES (never break these):
 - Missing data must be FLAGGED, never invented. If financials, cap table, or any other fact were not disclosed anywhere in the signals, say so explicitly (e.g. "Cap table: not disclosed", "Revenue: not disclosed / pre-revenue"). Do not guess a number that isn't in the evidence.
 - In "traction_and_kpis", every concrete number or metric you cite that traces back to a claim MUST be annotated inline with "[claim #N, trust: LABEL]" using the exact claim numbers given to you below. Do not cite a claim number that wasn't given to you.
-- In "swot", tag every bullet with its evidence: a claim number ("claim #N"), a signal ID, or the literal word "assumption" if it is your own inference.
-- Padding is penalized, brevity is rewarded — do not restate the same fact multiple times across sections.
+- In "swot" and "investment_hypotheses", tag every bullet with its evidence: a claim number ("claim #N"), a signal ID, or the literal word "assumption" if it is your own inference.
+- Padding is penalized, specificity is rewarded — do not restate the same fact multiple times across sections, and do not fill space with generic statements that aren't backed by the evidence given.
 - The three axis scores (founder / market / idea_vs_market) are independent inputs — never average them into a single score anywhere in the memo.
 - recommendation.decision must be EXACTLY "INVEST $100K" or "PASS". Give 2-3 load-bearing reasons (the ones that actually drove the call, not a laundry list) and name the single new fact that would flip the decision.`;
 
 const MEMO_SCHEMA = `{
-  "company_snapshot": string (one paragraph),
-  "investment_hypotheses": string[] (bullets),
+  "company_snapshot": string (one paragraph: market size + structural problem + why urgent now + how the product solves it),
+  "investment_hypotheses": string[] (bullets covering team quality, market wedge, stickiness/retention, traction signal, defensibility, expansion path — each ending in its evidence tag),
   "swot": {"strengths": string[], "weaknesses": string[], "opportunities": string[], "threats": string[]} (each bullet ends with its evidence tag: "(claim #N)" | "(signal <id>)" | "(assumption)"),
-  "problem_and_product": string,
-  "traction_and_kpis": string (prose or bullets; every metric annotated "[claim #N, trust: LABEL]"),
+  "problem_and_product": string (plain-language problem statement, then a step-by-step walkthrough of how the product solves it),
+  "traction_and_kpis": string (prose or bullets; MUST explicitly address customer count, ARR/revenue, growth trajectory, unit economics (CAC/sales cycle/churn), and usage metrics — say "not disclosed" for any missing rather than omitting; every metric annotated "[claim #N, trust: LABEL]"),
   "gaps_and_unknowns": string[] (each entry names what's missing, e.g. "Cap table: not disclosed"),
   "recommendation": {"decision": "INVEST $100K" | "PASS", "reasons": string[] (2-3 items), "flip_fact": string (one sentence)}
 }`;

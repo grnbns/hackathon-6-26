@@ -1,16 +1,12 @@
 import { randomUUID } from 'node:crypto';
 import { getDb } from '@/db';
 
-// Provider: Google Gemini (free tier via AI Studio) — swapped in from Claude to stop burning
-// paid credits. Interface is unchanged: every other module still calls llm({model: 'sonnet'|
-// 'haiku', ...}) exactly as before, so this is the only file that had to move.
+// Provider: OpenAI (Chat Completions API). Every other module still calls llm({model: 'sonnet'
+// | 'haiku', ...}) exactly as before — this is the only file that knows which provider is
+// behind those names, so swapping providers again later is a single-file change.
 const MODELS = {
-  // Picked empirically: this project's free-tier quota is 0 for older generations (2.0/2.5)
-  // and the "-latest" alias resolves to gemini-3.5-flash, which free-tiers at only 5 req/min
-  // — too tight for this app's parallel axis/claim scoring. These two held up under a 6-10
-  // concurrent-request burst test with zero 429s. Override via env if your key's quota differs.
-  sonnet: process.env.GEMINI_MODEL_SONNET || 'gemini-3-flash-preview',
-  haiku: process.env.GEMINI_MODEL_HAIKU || 'gemini-3.1-flash-lite',
+  sonnet: process.env.OPENAI_MODEL_SONNET || 'gpt-4o',
+  haiku: process.env.OPENAI_MODEL_HAIKU || 'gpt-4o-mini',
 } as const;
 
 export type LlmModel = keyof typeof MODELS;
@@ -37,22 +33,23 @@ function extractJson(text: string): unknown {
   return JSON.parse(candidate.trim());
 }
 
-interface GeminiResponse {
-  candidates?: {
-    content?: { parts?: { text?: string }[] };
-    finishReason?: string;
+interface OpenAiChatResponse {
+  choices?: {
+    message?: { content?: string | null };
+    finish_reason?: string;
   }[];
-  promptFeedback?: { blockReason?: string };
 }
 
 function sleep(ms: number): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** Free-tier 429s carry a suggested retryDelay (e.g. "31s") — parse it if present. */
-function parseRetryDelaySeconds(errBody: string): number | null {
-  const match = errBody.match(/"retryDelay"\s*:\s*"(\d+(?:\.\d+)?)s"/);
-  return match ? Number(match[1]) : null;
+/** 429s may carry a `retry-after` header (seconds); fall back to exponential backoff. */
+function parseRetryAfterSeconds(res: Response): number | null {
+  const header = res.headers.get('retry-after');
+  if (!header) return null;
+  const n = Number(header);
+  return Number.isFinite(n) ? n : null;
 }
 
 const MAX_RETRIES = 4;
@@ -82,7 +79,10 @@ function readCachedResponse(modelId: string, step: string, prompt: string): stri
  * description and writes every call's prompt+response to reasoning_log.
  */
 export async function llm<T = unknown>(args: LlmCallArgs): Promise<T> {
-  const { model, system, prompt, schemaDescription, opportunityId = null, step, maxTokens = 2048 } = args;
+  const { model, system, prompt, schemaDescription, opportunityId = null, step, maxTokens: requestedMaxTokens = 2048 } = args;
+  // gpt-4o / gpt-4o-mini cap completion tokens at 16384 — clamp so a caller requesting more
+  // (e.g. the validator step's 20000) doesn't hard-fail with an OpenAI 400.
+  const maxTokens = Math.min(requestedMaxTokens, 16384);
   const modelId = MODELS[model];
 
   if (devCacheEnabled()) {
@@ -98,9 +98,9 @@ export async function llm<T = unknown>(args: LlmCallArgs): Promise<T> {
     }
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
-    throw new Error('llm(): GEMINI_API_KEY is not set. Get a free key at https://aistudio.google.com/apikey and add it to .env.local');
+    throw new Error('llm(): OPENAI_API_KEY is not set. Get a key at https://platform.openai.com/api-keys and add it to .env.local');
   }
 
   const fullSystem = [
@@ -112,50 +112,47 @@ export async function llm<T = unknown>(args: LlmCallArgs): Promise<T> {
     .filter(Boolean)
     .join('\n\n');
 
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelId}:generateContent?key=${apiKey}`;
+  const url = 'https://api.openai.com/v1/chat/completions';
   const body = JSON.stringify({
-    systemInstruction: { parts: [{ text: fullSystem }] },
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      maxOutputTokens: maxTokens,
-      responseMimeType: 'application/json',
-      temperature: 0.4,
-      // Disable extended "thinking" so the whole token budget goes to the JSON answer.
-      thinkingConfig: { thinkingBudget: 0 },
-    },
+    model: modelId,
+    messages: [
+      { role: 'system', content: fullSystem },
+      { role: 'user', content: prompt },
+    ],
+    max_tokens: maxTokens,
+    temperature: 0.4,
+    response_format: { type: 'json_object' },
   });
 
   let res: Response | undefined;
   for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
+      body,
+    });
     if (res.status !== 429) break;
     if (attempt === MAX_RETRIES) break;
-    const errBody = await res.text();
-    const suggested = parseRetryDelaySeconds(errBody);
+    const suggested = parseRetryAfterSeconds(res);
     const backoffSeconds = suggested ?? Math.min(2 ** attempt, 30);
     await sleep((backoffSeconds + 0.5) * 1000);
   }
 
   if (!res!.ok) {
     const errBody = await res!.text();
-    throw new Error(`llm(): Gemini API error ${res!.status} for step "${step}": ${errBody}`);
+    throw new Error(`llm(): OpenAI API error ${res!.status} for step "${step}": ${errBody}`);
   }
 
-  const data = (await res!.json()) as GeminiResponse;
-
-  if (data.promptFeedback?.blockReason) {
-    throw new Error(`llm(): Gemini blocked the prompt for step "${step}": ${data.promptFeedback.blockReason}`);
-  }
-
-  const rawText = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
-  const finishReason = data.candidates?.[0]?.finishReason;
+  const data = (await res!.json()) as OpenAiChatResponse;
+  const rawText = data.choices?.[0]?.message?.content ?? '';
+  const finishReason = data.choices?.[0]?.finish_reason;
 
   let parsed: T;
   try {
     parsed = extractJson(rawText) as T;
   } catch (err) {
     throw new Error(
-      `llm(): failed to parse JSON from ${modelId} response for step "${step}" (finishReason: ${finishReason}): ${rawText}`
+      `llm(): failed to parse JSON from ${modelId} response for step "${step}" (finish_reason: ${finishReason}): ${rawText}`
     );
   }
 

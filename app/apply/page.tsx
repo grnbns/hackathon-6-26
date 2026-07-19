@@ -11,6 +11,10 @@ export default function ApplyPage() {
   const [founderName, setFounderName] = useState('');
   const [github, setGithub] = useState('');
   const [email, setEmail] = useState('');
+  const [oneLiner, setOneLiner] = useState('');
+  const [sector, setSector] = useState('');
+  const [geography, setGeography] = useState('');
+  const [stage, setStage] = useState('');
   const [deck, setDeck] = useState('');
   const [phase, setPhase] = useState<Phase>('form');
   const [step, setStep] = useState(0);
@@ -34,19 +38,23 @@ export default function ApplyPage() {
     setCompanyName(d.companyName);
     setFounderName(d.founderName);
     setGithub(d.github);
+    setOneLiner(d.oneLiner ?? '');
+    setSector(d.sector ?? '');
+    setGeography(d.geography ?? '');
+    setStage(d.stage ?? '');
     setDeck(d.deck);
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (!companyName.trim() || !deck.trim()) return;
+    if (!companyName.trim() || !oneLiner.trim() || !deck.trim()) return;
     setPhase('running');
     setStep(0);
     try {
       const res = await fetch('/api/apply', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ companyName, founderName, github, email, deck }),
+        body: JSON.stringify({ companyName, founderName, github, email, oneLiner, sector, geography, stage, deck }),
       });
       const data = await res.json();
       setResult(data);
@@ -64,19 +72,19 @@ export default function ApplyPage() {
 
   return (
     <div className="min-h-screen">
-      <header className="border-b border-border">
-        <div className="mx-auto flex h-14 max-w-3xl items-center gap-2.5 px-6">
-          <span className="grid h-6 w-6 place-items-center rounded-md bg-accent/15 text-accent text-[13px]">◈</span>
-          <span className="text-[13px] font-semibold tracking-[0.2em]">VC BRAIN</span>
-          <span className="ml-auto text-[11px] text-faint">Founder application</span>
+      <header className="px-4 pt-4 sm:px-6">
+        <div className="mx-auto flex h-[68px] max-w-3xl items-center gap-3 rounded-full border border-white/70 bg-white/80 px-5 shadow-[0_18px_50px_-32px_rgba(11,27,69,0.45)] backdrop-blur-xl sm:px-7">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-ink text-white">✦</span>
+          <span className="text-[13px] font-bold tracking-[0.18em] text-ink">VC BRAIN</span>
+          <span className="ml-auto text-[11px] font-medium text-muted">Founder application</span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-2xl px-6 py-12">
+      <main className="mx-auto max-w-2xl px-6 py-16">
         {phase === 'form' && (
           <form onSubmit={submit} className="animate-fade-up">
-            <h1 className="text-2xl font-semibold tracking-tight">Apply for investment</h1>
-            <p className="mt-1.5 text-[13px] text-muted">
+            <h1 className="display-serif mt-3 text-5xl font-medium leading-[0.95] text-ink">Apply for investment</h1>
+            <p className="mt-5 text-[14px] leading-7 text-muted">
               Paste your deck. Our system screens, scores three ways, fact-checks every claim, and drafts a memo — usually in under a minute.
             </p>
 
@@ -93,6 +101,28 @@ export default function ApplyPage() {
                 </L>
                 <L label="Email / URL" hint="optional">
                   <input value={email} onChange={(e) => setEmail(e.target.value)} className={inputCls} placeholder="jane@acme.ai" />
+                </L>
+              </div>
+
+              <L label="One-liner" required>
+                <input
+                  value={oneLiner}
+                  onChange={(e) => setOneLiner(e.target.value)}
+                  required
+                  className={inputCls}
+                  placeholder="A Postgres-compatible distributed query engine for teams that have outgrown a single database instance."
+                />
+              </L>
+
+              <div className="grid gap-5 sm:grid-cols-3">
+                <L label="Sector" hint="e.g. matches your thesis">
+                  <input value={sector} onChange={(e) => setSector(e.target.value)} className={inputCls} placeholder="devtools/infra" />
+                </L>
+                <L label="Geography" hint="optional">
+                  <input value={geography} onChange={(e) => setGeography(e.target.value)} className={inputCls} placeholder="San Francisco, US" />
+                </L>
+                <L label="Stage" hint="optional">
+                  <input value={stage} onChange={(e) => setStage(e.target.value)} className={inputCls} placeholder="seed" />
                 </L>
               </div>
 
@@ -140,7 +170,7 @@ export default function ApplyPage() {
                     >
                       {state === 'done' ? '✓' : state === 'active' ? <span className="spin inline-block">◍</span> : i + 1}
                     </span>
-                    <span className={`text-[14px] ${state === 'pending' ? 'text-faint' : 'text-[#e6edf3]'}`}>{s}</span>
+                    <span className={`text-[14px] ${state === 'pending' ? 'text-faint' : 'text-ink'}`}>{s}</span>
                     {state === 'active' && <span className="num text-[11px] text-faint">working…</span>}
                   </div>
                 );
@@ -183,7 +213,7 @@ export default function ApplyPage() {
 }
 
 const inputCls =
-  'w-full rounded-md border border-border bg-panel px-3 py-2 text-[13px] text-[#e6edf3] placeholder:text-faint focus:border-accent/50 focus:outline-none';
+  'w-full rounded-xl border border-border bg-white px-3 py-3 text-[13px] text-ink placeholder:text-faint focus:border-accent/50 focus:outline-none';
 
 function L({ label, hint, required, children }: { label: string; hint?: string; required?: boolean; children: React.ReactNode }) {
   return (

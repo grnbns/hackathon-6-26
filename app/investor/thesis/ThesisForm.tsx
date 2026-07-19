@@ -8,7 +8,6 @@ const GEOS = ['US', 'UK', 'EU', 'Asia', 'Global'];
 const RISK = ['conservative', 'balanced', 'aggressive'] as const;
 
 interface Initial {
-  name: string;
   sectors: string[];
   stages: string[];
   geographies: string[];
@@ -41,14 +40,6 @@ export function ThesisForm({ initial }: { initial: Initial }) {
 
   return (
     <div className="panel mt-6 space-y-7 p-7">
-      <Field label="Fund name">
-        <input
-          value={f.name}
-          onChange={(e) => setF({ ...f, name: e.target.value })}
-          className="w-full rounded-md border border-border bg-panel-2 px-3 py-2 text-[13px] text-[#e6edf3] focus:border-accent/50 focus:outline-none"
-        />
-      </Field>
-
       <Field label="Sectors" hint="multi-select">
         <Chips options={SECTORS} selected={f.sectors} onToggle={(v) => toggle('sectors', v)} />
       </Field>
@@ -67,14 +58,14 @@ export function ThesisForm({ initial }: { initial: Initial }) {
           <input
             value={f.check_size}
             onChange={(e) => setF({ ...f, check_size: e.target.value })}
-            className="w-full rounded-md border border-border bg-panel-2 px-3 py-2 text-[13px] text-[#e6edf3] focus:border-accent/50 focus:outline-none num"
+          className="w-full rounded-xl border border-border bg-white px-3 py-3 text-[13px] text-ink focus:border-accent/50 focus:outline-none num"
           />
         </Field>
         <Field label="Ownership target">
           <input
             value={f.ownership_target}
             onChange={(e) => setF({ ...f, ownership_target: e.target.value })}
-            className="w-full rounded-md border border-border bg-panel-2 px-3 py-2 text-[13px] text-[#e6edf3] focus:border-accent/50 focus:outline-none num"
+          className="w-full rounded-xl border border-border bg-white px-3 py-3 text-[13px] text-ink focus:border-accent/50 focus:outline-none num"
           />
         </Field>
       </div>
@@ -86,7 +77,7 @@ export function ThesisForm({ initial }: { initial: Initial }) {
               key={r}
               onClick={() => setF({ ...f, risk_appetite: r })}
               className={`flex-1 rounded-md border px-3 py-2 text-[12px] capitalize transition-colors ${
-                f.risk_appetite === r ? 'border-accent/40 bg-accent/10 text-accent' : 'border-border text-muted hover:text-[#e6edf3]'
+                f.risk_appetite === r ? 'border-accent/40 bg-accent/10 text-accent' : 'border-border text-muted hover:text-ink'
               }`}
             >
               {r}
@@ -127,7 +118,7 @@ function Chips({ options, selected, onToggle }: { options: string[]; selected: s
             key={o}
             onClick={() => onToggle(o)}
             className={`rounded-md border px-2.5 py-1 text-[12px] transition-colors ${
-              on ? 'border-accent/40 bg-accent/10 text-accent' : 'border-border text-muted hover:border-border-strong hover:text-[#e6edf3]'
+              on ? 'border-accent/40 bg-accent/10 text-accent' : 'border-border text-muted hover:border-border-strong hover:text-ink'
             }`}
           >
             {on && '✓ '}
