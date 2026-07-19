@@ -266,7 +266,11 @@ export function Gauge({
   // "NEUTRAL" at this font size overlaps the arc's sides — abbreviate market labels only.
   const MARKET_ABBR: Record<string, string> = { bull: 'BULL', neutral: 'NEUT', bear: 'BEAR' };
   const displayValue = isNum ? value : MARKET_ABBR[value] ?? value.toUpperCase().slice(0, 4);
-  const overflow = Boolean(rationale && rationale.length > 220);
+  // A character-count guess for "does this overflow 4 lines" is unreliable — it depends on the
+  // actual card width/font-size, not just length, so text that should be expandable was silently
+  // getting clamped with no way to read the rest. Always offer the toggle whenever there's any
+  // rationale text; if it happens to already fit in 4 lines, "Show more" is just a no-op.
+  const overflow = Boolean(rationale && rationale.trim().length > 0);
 
   return (
     <div className="panel flex flex-col p-5 transition-transform duration-300 hover:-translate-y-1">
