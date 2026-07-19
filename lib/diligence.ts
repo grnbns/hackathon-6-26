@@ -1,7 +1,8 @@
 // lib/diligence.ts — T5: Diligence pipeline (PLAN.md §5.4).
 //
 // 1. extractClaims(opportunityId) — haiku, over deck slide signals.
-// 2. scoreClaim(claim, opportunity) — sonnet, input = claim + ALL signals for person/company.
+// 2. scoreClaims(claims, opportunity) — ONE sonnet call batched over every claim, input =
+//    all claims + ALL signals for person/company (sent once, not once per claim).
 // 3. runValidator(opportunityId) — one extra sonnet pass over all scored claims; applies
 //    corrections; logs to reasoning_log as step 'validator'.
 // 4. runDiligence(opportunityId) — orchestrates 1-3, sets opportunity.status = 'diligence'.
@@ -94,20 +95,6 @@ function renderSignal(s: SignalRow): string {
   return `[signal ${s.id}] (${s.source}/${s.signal_type})\n${body}`;
 }
 
-/** Tiny concurrency limiter — avoids firing 15-20 sonnet calls at once per deck. */
-async function mapWithConcurrency<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
-  const results: R[] = new Array(items.length);
-  let cursor = 0;
-  async function worker() {
-    while (cursor < items.length) {
-      const i = cursor++;
-      results[i] = await fn(items[i]);
-    }
-  }
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
-  return results;
-}
-
 // ---------------------------------------------------------------------------
 // 1. extractClaims — haiku, over deck slide signals
 // ---------------------------------------------------------------------------
@@ -184,8 +171,13 @@ export async function extractClaims(opportunityId: string): Promise<ExtractedCla
 }
 
 // ---------------------------------------------------------------------------
-// 2. scoreClaim — sonnet, input = claim + ALL signals for this person/company
+// 2. scoreClaims — ONE sonnet call, batched over every claim for the opportunity
 // ---------------------------------------------------------------------------
+//
+// Was previously one LLM call per claim (10-20 calls per deck), each re-sending the
+// entire signal set. Batched into a single call: same evidence pool sent once, every
+// claim fact-checked in one pass. Cuts diligence call volume ~15x with no loss of
+// per-claim rigor (§5.4 still requires an independent trust_label + evidence per claim).
 
 export type TrustLabel = 'verified' | 'plausible' | 'unverifiable' | 'contradicted';
 
@@ -197,14 +189,17 @@ export interface ScoredClaim {
   contradictionNote: string | null;
 }
 
-interface ScoreClaimLlm {
-  trust_score: number;
-  trust_label: string;
-  evidence_signal_ids: string[];
-  contradiction_note: string | null;
+interface ScoreClaimsLlm {
+  scores: {
+    claim_id: string;
+    trust_score: number;
+    trust_label: string;
+    evidence_signal_ids: string[];
+    contradiction_note: string | null;
+  }[];
 }
 
-const SCORE_SYSTEM = `You are fact-checking ONE claim from a startup deck against every signal on record for this person/company — including OTHER deck slides (internal consistency) and any external signals like GitHub (cross-source consistency).
+const SCORE_SYSTEM = `You are fact-checking a batch of claims from ONE startup deck against every signal on record for this person/company — including OTHER deck slides (internal consistency) and any external signals like GitHub (cross-source consistency). Score EVERY claim independently — do not let one claim's label influence another's.
 
 Trust labels:
 - "verified": an INDEPENDENT signal (not just the claim's own source slide) corroborates this claim.
@@ -212,55 +207,79 @@ Trust labels:
 - "unverifiable": no evidence could possibly exist in Memory to confirm or deny this claim (e.g. private ongoing conversations, future intentions, unnamed counterparties). This is the correct label for such claims — never mark them "verified" just because they are uncontradicted.
 - "contradicted": another signal ON RECORD directly conflicts with this claim. Deck slides that are internally inconsistent with each other count as conflicting signals, as does an external signal (e.g. GitHub) showing a different number than the deck states. You MUST set evidence_signal_ids to include BOTH this claim's own source signal ID AND the id of the conflicting signal, and explain the exact conflict in contradiction_note.
 
-Always include the claim's own source signal ID in evidence_signal_ids regardless of label. Cite exact signal IDs. If evidence is missing, lower trust_score and say what is missing in your reasoning — never invent facts or evidence. Keep contradiction_note to ONE short sentence.`;
+Always include the claim's own source signal ID in evidence_signal_ids regardless of label. Cite exact signal IDs. If evidence is missing, lower trust_score and say what is missing in your reasoning — never invent facts or evidence. Keep contradiction_note to ONE short sentence. Return exactly one entry per claim_id given, in any order.`;
 
-const SCORE_SCHEMA = `{"trust_score": number 0-1, "trust_label": "verified"|"plausible"|"unverifiable"|"contradicted", "evidence_signal_ids": string[] (signal IDs actually relied on, including the claim's own source), "contradiction_note": string or null (required, non-null, when trust_label is "contradicted": name both conflicting facts)}`;
+const SCORE_SCHEMA = `{"scores": [{"claim_id": string (must be one of the claim IDs given), "trust_score": number 0-1, "trust_label": "verified"|"plausible"|"unverifiable"|"contradicted", "evidence_signal_ids": string[] (signal IDs actually relied on, including the claim's own source), "contradiction_note": string or null (required, non-null, when trust_label is "contradicted": name both conflicting facts)}] (one entry per claim, same count as claims given)}`;
+
+function renderClaimForBatch(c: ExtractedClaim): string {
+  return `[claim_id ${c.id}] (category: ${c.category}, own source signal: ${c.sourceSignalId}) "${c.claimText}"`;
+}
 
 /**
- * §5.4 step 2: sonnet, input = claim + ALL signals for this person/company. Updates the
- * `claims` row in place (claims are not append-only like signals/founder_scores).
+ * §5.4 step 2: ONE sonnet call, input = every claim for this opportunity + ALL signals
+ * for this person/company (sent once, shared across all claims). Updates every `claims`
+ * row in place (claims are not append-only like signals/founder_scores).
  */
-export async function scoreClaim(claim: ExtractedClaim, opportunityId: string): Promise<ScoredClaim> {
+export async function scoreClaims(claims: ExtractedClaim[], opportunityId: string): Promise<ScoredClaim[]> {
+  if (claims.length === 0) return [];
   const db = getDb();
   const opp = loadOpportunity(opportunityId);
   const allSignals = loadAllSignalsFor(opp);
+  const knownSignalIds = new Set(allSignals.map((s) => s.id));
 
   const prompt = [
-    `CLAIM TO FACT-CHECK: "${claim.claimText}" (category: ${claim.category})`,
-    `Claim's own source signal ID: ${claim.sourceSignalId}`,
+    `CLAIMS TO FACT-CHECK (${claims.length}) — score each independently, return one entry per claim_id:`,
+    claims.map(renderClaimForBatch).join('\n'),
     '',
-    `ALL SIGNALS ON RECORD FOR THIS PERSON/COMPANY (${allSignals.length}):`,
+    `ALL SIGNALS ON RECORD FOR THIS PERSON/COMPANY (${allSignals.length}) — shared evidence pool for every claim above:`,
     allSignals.map(renderSignal).join('\n\n'),
   ].join('\n');
 
-  const out = await llm<ScoreClaimLlm>({
+  const out = await llm<ScoreClaimsLlm>({
     model: 'sonnet',
     system: SCORE_SYSTEM,
     prompt,
     schemaDescription: SCORE_SCHEMA,
     opportunityId,
     step: 'claims',
-    maxTokens: 8000,
+    maxTokens: 10000,
   });
 
   const validLabels: TrustLabel[] = ['verified', 'plausible', 'unverifiable', 'contradicted'];
-  const trustLabel = validLabels.includes(out.trust_label as TrustLabel) ? (out.trust_label as TrustLabel) : 'plausible';
-  const trustScore = Math.max(0, Math.min(1, Number(out.trust_score) || 0));
-  const knownSignalIds = new Set(allSignals.map((s) => s.id));
-  let evidenceSignalIds = Array.isArray(out.evidence_signal_ids)
-    ? out.evidence_signal_ids
-        .filter((id): id is string => typeof id === 'string')
-        .map(normalizeSignalId)
-        .filter((id) => knownSignalIds.has(id))
-    : [];
-  if (!evidenceSignalIds.includes(claim.sourceSignalId)) evidenceSignalIds = [claim.sourceSignalId, ...evidenceSignalIds];
-  const contradictionNote = trustLabel === 'contradicted' ? out.contradiction_note ?? null : out.contradiction_note ?? null;
+  const scoresByClaimId = new Map((Array.isArray(out.scores) ? out.scores : []).map((s) => [s.claim_id, s]));
 
-  db.prepare(
+  const update = db.prepare(
     `UPDATE claims SET trust_score = ?, trust_label = ?, evidence_signal_ids_json = ?, contradiction_note = ? WHERE id = ?`
-  ).run(trustScore, trustLabel, JSON.stringify(evidenceSignalIds), contradictionNote, claim.id);
+  );
 
-  return { claimId: claim.id, trustScore, trustLabel, evidenceSignalIds, contradictionNote };
+  const results: ScoredClaim[] = [];
+  const writeAll = db.transaction(() => {
+    for (const claim of claims) {
+      // The model may echo the "[claim_id <id>]" label verbatim instead of the bare id.
+      const raw =
+        scoresByClaimId.get(claim.id) ??
+        [...scoresByClaimId.entries()].find(([k]) => normalizeSignalId(k) === claim.id)?.[1];
+
+      const trustLabel =
+        raw && validLabels.includes(raw.trust_label as TrustLabel) ? (raw.trust_label as TrustLabel) : 'plausible';
+      const trustScore = raw ? Math.max(0, Math.min(1, Number(raw.trust_score) || 0)) : 0;
+      let evidenceSignalIds =
+        raw && Array.isArray(raw.evidence_signal_ids)
+          ? raw.evidence_signal_ids
+              .filter((id): id is string => typeof id === 'string')
+              .map(normalizeSignalId)
+              .filter((id) => knownSignalIds.has(id))
+          : [];
+      if (!evidenceSignalIds.includes(claim.sourceSignalId)) evidenceSignalIds = [claim.sourceSignalId, ...evidenceSignalIds];
+      const contradictionNote = raw?.contradiction_note ?? null;
+
+      update.run(trustScore, trustLabel, JSON.stringify(evidenceSignalIds), contradictionNote, claim.id);
+      results.push({ claimId: claim.id, trustScore, trustLabel, evidenceSignalIds, contradictionNote });
+    }
+  });
+  writeAll();
+
+  return results;
 }
 
 // ---------------------------------------------------------------------------
@@ -370,7 +389,7 @@ export async function runValidator(opportunityId: string): Promise<ValidatorCorr
 export async function runDiligence(opportunityId: string): Promise<ScoredClaim[]> {
   const db = getDb();
   const extracted = await extractClaims(opportunityId);
-  await mapWithConcurrency(extracted, 4, (c) => scoreClaim(c, opportunityId));
+  await scoreClaims(extracted, opportunityId);
   await runValidator(opportunityId);
 
   db.prepare('UPDATE opportunities SET status = ? WHERE id = ?').run('diligence', opportunityId);
