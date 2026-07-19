@@ -1,5 +1,9 @@
 node_modules/
 .next/
 db/vcbrain.sqlite
+db/vcbrain.sqlite-shm
+db/vcbrain.sqlite-wal
 .env.local
 *.log
+next-env.d.ts
+tsconfig.tsbuildinfo
